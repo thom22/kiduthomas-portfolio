@@ -1,0 +1,855 @@
+[
+  {
+    "slug": "clinical-message-triage",
+    "title": "Risk-Aware Clinical Message Triage and Decision Support System with Pre-Clinical Evaluation Interface",
+    "org": "Johns Hopkins Bayview Medical Center",
+    "period": "2025",
+    "summary": "A secure sandbox where clinical teams can safely test LLMs for patient portal message triage before anything touches the EHR.",
+    "highlight": "20%+ more efficient message handling · published in JMIR Medical Informatics",
+    "categories": [
+      "Healthcare AI",
+      "LLM / Agents"
+    ],
+    "tags": [
+      "LLMs",
+      "Evaluation UI",
+      "Python",
+      "IRB-approved data"
+    ],
+    "cover": "clinical-message-triage.png",
+    "gallery": [],
+    "featured": 1,
+    "confidential": false,
+    "problem": "Patient portal inboxes are overloaded, and urgent messages can wait behind routine ones. LLMs could help triage them, but a hospital can't test a model on live patient traffic. Teams need a safe way to see how a model would behave before it's trusted.",
+    "approach": [
+      "Built LLM-based models that classify each message by urgency, sender type and category.",
+      "Designed a secure replay and evaluation interface that runs models over historical, de-identified messages so clinicians can review outputs side by side.",
+      "Measured precision and recall, calibrated thresholds and analyzed failure modes for a safety-critical setting.",
+      "Worked with clinicians to interpret model behavior and refine prompts and features. Developed with Johns Hopkins Bayview and a faculty member from the Johns Hopkins School of Nursing, using IRB-approved data."
+    ],
+    "stack": [
+      "Python",
+      "LLMs",
+      "Prompt engineering",
+      "spaCy (de-identification)",
+      "Evaluation UI"
+    ],
+    "results": [
+      "Improved message-handling efficiency by 20%+ and supported downstream prioritization.",
+      "Gave clinical teams a way to validate AI behavior before EHR integration.",
+      "Published as a tutorial in JMIR Medical Informatics (2026)."
+    ],
+    "links": [
+      {
+        "label": "Paper (JMIR)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42475255/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Clinical-Message-Triage-and-Decision-Support-System-with-Pre-Clinical-Evaluation-Interface"
+      },
+      {
+        "label": "Sandbox repo",
+        "url": "https://github.com/thom22/Patient-Portal-AI-Sandbox"
+      }
+    ],
+    "note": "Due to data governance, the full source code and datasets are not public."
+  },
+  {
+    "slug": "brain-tumor-detection-mri",
+    "title": "Towards an Optimization-Driven Deep Learning Framework for Multi-Class Brain Tumor Detection in MRI Imaging",
+    "org": "Research",
+    "period": "2025",
+    "summary": "An object detection pipeline that finds and localizes glioma, meningioma and pituitary tumors in MRI scans.",
+    "highlight": "Presented at IEEE CAIT 2025",
+    "categories": [
+      "Computer Vision",
+      "Healthcare AI",
+      "Research"
+    ],
+    "tags": [
+      "YOLOv12n",
+      "Object detection",
+      "Medical imaging",
+      "PyTorch"
+    ],
+    "cover": "brain-tumor.png",
+    "gallery": [],
+    "featured": 2,
+    "confidential": false,
+    "problem": "Reading MRI scans for tumors is slow and depends on the reader. Real-world MRI also varies a lot between machines and acquisition settings, which makes models brittle.",
+    "approach": [
+      "Engineered an end-to-end multi-class object detection pipeline for four classes: glioma, meningioma, pituitary tumor and no tumor.",
+      "Combined multi-scale feature fusion with controlled medical image augmentation to handle realistic acquisition variation.",
+      "Built the full workflow from data preparation through training and evaluation with YOLOv12n."
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "YOLOv12n",
+      "OpenCV"
+    ],
+    "results": [
+      "Presented at the 2025 6th International Conference on Computers and Artificial Intelligence Technology (CAIT 2025) and published in the IEEE proceedings."
+    ],
+    "links": [
+      {
+        "label": "Paper (IEEE)",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11424821"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Towards-an-Optimization-Driven-Deep-Learning-Framework-for-Multi-class-Brain-Tumor-Detection-in-MRI"
+      }
+    ]
+  },
+  {
+    "slug": "tire-plunger-performance-prediction",
+    "title": "AI Enabled Tire Plunger Performance Prediction System for Early-Stage Design Validation",
+    "org": "Hankook Tire",
+    "period": "2022 – 2025",
+    "summary": "A real-time prediction tool that lets tire designers check plunger performance at the design stage, before a physical test.",
+    "highlight": "96%+ accuracy · became a key internal tool",
+    "categories": [
+      "Industry ML"
+    ],
+    "tags": [
+      "Ensemble NN",
+      "Uncertainty",
+      "XAI",
+      "Production"
+    ],
+    "cover": "plunger-en.png",
+    "gallery": [
+      "plunger-ko.png"
+    ],
+    "featured": 3,
+    "confidential": true,
+    "problem": "Plunger (strength) testing happens late and costs time and money. Designers needed a way to know early whether a design would pass.",
+    "approach": [
+      "Trained an ensemble neural network that outputs both a mean prediction and a standard deviation, so designers can see the model's uncertainty.",
+      "Used 1M+ samples and reduced 300+ design features to 52 with explainable feature selection.",
+      "Deployed it as a real-time tool, with monitoring and retraining through CI/CD."
+    ],
+    "stack": [
+      "Python",
+      "Ensemble neural networks",
+      "Explainable feature selection",
+      "FastAPI",
+      "Docker",
+      "CI/CD"
+    ],
+    "results": [
+      "96%+ accuracy.",
+      "Let designers check performance early, reducing testing and design iteration time.",
+      "Became a key internal tool for R&D engineers."
+    ],
+    "links": []
+  },
+  {
+    "slug": "driver-activity-recognition",
+    "title": "An Intelligent Real-Time Driver Activity Recognition System Using Spatio-Temporal Features",
+    "org": "CAI Lab, Hanyang University",
+    "period": "2019 – 2021",
+    "summary": "A 24/7 driver distraction detection system that recognizes 9 driver behaviors from RGB and thermal IR video, running on an NVIDIA Jetson.",
+    "highlight": "6% better than prior methods · 12 FPS on Jetson Xavier",
+    "categories": [
+      "Computer Vision",
+      "Research"
+    ],
+    "tags": [
+      "Spatio-temporal CNN",
+      "Thermal IR",
+      "Edge AI",
+      "ADAS"
+    ],
+    "cover": "driver-activity.png",
+    "gallery": [],
+    "featured": 4,
+    "confidential": false,
+    "problem": "Most driver-monitoring systems only work in daylight with RGB cameras. A useful ADAS feature has to recognize distraction at night too, in real time, on low-cost hardware inside the car.",
+    "approach": [
+      "Designed a hybrid deep learning model that combines image recognition with motion-pattern analysis (spatio-temporal features).",
+      "Used RGB video by day and thermal IR video at night to recognize 9 driver behaviors.",
+      "Tuned for low latency and deployed on NVIDIA Jetson Xavier. Part of a government-funded national research project, tested in real vehicle cabins."
+    ],
+    "stack": [
+      "Python",
+      "Deep learning (LRCN: CNN + LSTM)",
+      "OpenCV",
+      "NVIDIA Jetson Xavier"
+    ],
+    "results": [
+      "6% improvement over existing solutions, with state-of-the-art results for nighttime distraction detection.",
+      "Validated on 35 real drivers; real-time inference at 12 FPS on the Jetson.",
+      "First-author paper in Applied Sciences (MDPI), 2024."
+    ],
+    "links": [
+      {
+        "label": "Paper (MDPI)",
+        "url": "https://www.mdpi.com/2076-3417/14/17/7985"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Deep-Learning-Approach-for-Advanced-Driver-Assistance-System"
+      }
+    ]
+  },
+  {
+    "slug": "colorectal-cancer-immunotherapy",
+    "title": "Predicting Immunotherapy Outcomes in Colorectal Cancer Using Machine Learning and Multi-Omic Biomarkers: Development of a Real-Time Predictive Web Application",
+    "org": "Johns Hopkins University",
+    "period": "2025",
+    "summary": "A clinical decision support web app that predicts immunotherapy response in colorectal cancer from multi-omic biomarkers.",
+    "highlight": "Real-time web app · published in CMES (2026)",
+    "categories": [
+      "Healthcare AI",
+      "Research"
+    ],
+    "tags": [
+      "Ensemble ML",
+      "Multi-omics",
+      "Web app",
+      "Oncology"
+    ],
+    "cover": "colorectal.png",
+    "gallery": [],
+    "featured": 5,
+    "confidential": false,
+    "problem": "Immunotherapy works very well for some colorectal cancer patients and not at all for others, and treatment carries real toxicity. Clinicians need help spotting who is likely to benefit.",
+    "approach": [
+      "Integrated genomic mutations, tumor mutational burden, MSI status and immune signatures into one feature set.",
+      "Trained and compared ensemble ML models to predict immunotherapy outcomes.",
+      "Deployed the best model as an interactive, real-time web application for clinicians."
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Ensemble models",
+      "Web application"
+    ],
+    "results": [
+      "A working real-time tool that helps identify high-risk patients and personalize treatment.",
+      "First-author paper in CMES, February 2026."
+    ],
+    "links": [
+      {
+        "label": "Paper (CMES)",
+        "url": "https://www.sciencedirect.com/org/science/article/pii/S1526149226000718"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Predicting-Colorectal-Cancer-IO-Therapy-Outcomes-via-ML-using-MSI-and-Gene-Mutation-Status"
+      }
+    ]
+  },
+  {
+    "slug": "complication-status-prediction",
+    "title": "Complication Status Change Prediction System for Hospital Encounter Risk Monitoring",
+    "org": "Johns Hopkins Bayview Medical Center",
+    "period": "2025",
+    "summary": "A hybrid ML pipeline that ranks hospital complication cases by how likely their status is to change, so reviewers check the right records first.",
+    "highlight": "~7% better predictive performance · PySpark on Databricks",
+    "categories": [
+      "Healthcare AI"
+    ],
+    "tags": [
+      "Time series",
+      "Ranking",
+      "PySpark",
+      "Databricks",
+      "EHR"
+    ],
+    "cover": "complication-status.png",
+    "gallery": [],
+    "featured": 6,
+    "confidential": false,
+    "problem": "Hospitals face quality penalties and reimbursement losses when Potentially Preventable Complications (PPCs) are documented incorrectly, yet clinical teams spend time reviewing cases that will never change status.",
+    "approach": [
+      "Framed the task as ranking: order cases by how likely and how costly a status change would be.",
+      "Built temporal and aggregate features from EHR, procedural and demographic data in PySpark on Databricks.",
+      "Developed a hybrid AI model to predict potentially preventable complication status changes, working in a secured environment."
+    ],
+    "stack": [
+      "Python",
+      "PySpark",
+      "Databricks",
+      "Time-series features"
+    ],
+    "results": [
+      "Improved predictive performance by ~7%.",
+      "Flagged high-risk cases for documentation review, helping teams cut wasted reviews, protect revenue and avoid quality penalties."
+    ],
+    "links": [
+      {
+        "label": "GitHub (overview)",
+        "url": "https://github.com/thom22/Predicting-the-Probability-of-PPC-Status-Change-in-Patient-Records-to-Prioritize-Reviews"
+      }
+    ],
+    "note": "Built in a secured environment; the implementation and source code are not public."
+  },
+  {
+    "slug": "policy-regulatory-intelligence-extraction",
+    "title": "LLM-Enabled Policy and Regulatory Intelligence Extraction System for Public Health Research",
+    "org": "Johns Hopkins Bloomberg School of Public Health",
+    "period": "2025 – Present",
+    "summary": "An agentic OCR + LLM pipeline that turns messy policy documents from all 50 states into a structured public research dataset.",
+    "highlight": "~13% better extraction quality · dataset used by 700+ users",
+    "categories": [
+      "LLM / Agents",
+      "Healthcare AI"
+    ],
+    "tags": [
+      "Agentic AI",
+      "OCR",
+      "LLMs",
+      "Data pipelines"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Public health policy lives in thousands of HTML pages, PDFs and scanned documents that vary by state. Researchers can't analyze it until it's turned into consistent, structured data.",
+    "approach": [
+      "Architected an agentic pipeline (Python + OCR + LLMs) to ingest, parse and transform large regulatory and policy corpora.",
+      "Designed LLM categorization and field-extraction workflows with fuzzy matching and taxonomy mapping.",
+      "Added unit tests, validation checks and reconciliation against source documents; documented schemas and data dictionaries."
+    ],
+    "stack": [
+      "Python",
+      "OCR",
+      "LLMs",
+      "SQL",
+      "Jupyter",
+      "Git"
+    ],
+    "results": [
+      "Improved structured extraction quality by ~13% through evaluation, error analysis and prompt refinement.",
+      "Powers the public Medicaid HCBS 1915(c) Waiver Atlas, covering all 50 states and used by 700+ users."
+    ],
+    "links": [
+      {
+        "label": "Dataset (DOI)",
+        "url": "https://doi.org/10.7281/T1ATSQQ3"
+      }
+    ]
+  },
+  {
+    "slug": "graph-entity-resolution",
+    "title": "Graph-Based Entity Resolution for Healthcare Ownership Networks",
+    "org": "Johns Hopkins Bloomberg School of Public Health",
+    "period": "2026",
+    "summary": "A scalable graph-based system that links 150K+ records from multiple sources into ownership networks for ~25,000 organizations.",
+    "highlight": "Matched benchmark chain sizes for 7 of the top 10 chains",
+    "categories": [
+      "Healthcare AI",
+      "Research"
+    ],
+    "tags": [
+      "Graph algorithms",
+      "Clustering",
+      "Fuzzy matching",
+      "Entity resolution"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Who owns which hospice and home health agency is spread across cost reports and ownership records that don't share clean IDs, making market-concentration analysis hard.",
+    "approach": [
+      "Linked Medicare cost reports and CMS ownership data with fuzzy similarity scoring and a clustering algorithm.",
+      "Used articulation-point detection to flag fragile links in the ownership graph.",
+      "Imputed temporal gaps and validated results against benchmarks."
+    ],
+    "stack": [
+      "Python",
+      "Graph algorithms",
+      "Fuzzy matching",
+      "Clustering",
+      "SQL"
+    ],
+    "results": [
+      "Unified 150K+ records into chain-ownership networks for ~25,000 organizations.",
+      "Matched benchmark chain sizes for 7 of the top 10 chains and enabled HHI market-concentration analysis."
+    ],
+    "links": []
+  },
+  {
+    "slug": "rag-predictive-analytics-assistant",
+    "title": "RAG-Enabled Predictive Analytics Assistant for Design Decision Support",
+    "org": "Hankook Tire",
+    "period": "2024",
+    "summary": "An LLM analyst that lets engineers query models, run what-if scenarios and get plots and explanations in plain language.",
+    "highlight": "~9% faster analysis · won the 2024 Generative AI Idea Contest",
+    "categories": [
+      "LLM / Agents",
+      "Industry ML"
+    ],
+    "tags": [
+      "LLMs",
+      "RAG",
+      "Streamlit",
+      "Embeddings"
+    ],
+    "cover": "rag-assistant.jpg",
+    "coverAlt": "Thomas presenting the LLM analytics assistant to colleagues at Hankook Tire",
+    "gallery": [],
+    "featured": null,
+    "confidential": true,
+    "problem": "Predictive models were only useful to people who could code. Non-ML stakeholders needed answers from the models without filing a request and waiting.",
+    "approach": [
+      "Built an AI analyst that automates dataframe and model queries, generates plots and prediction summaries, and serves them through a Streamlit UI.",
+      "Added a RAG retrieval layer over metadata from prior runs to compare scenarios and surface assumptions.",
+      "Let users run what-if scenarios in natural language."
+    ],
+    "stack": [
+      "Python",
+      "LLMs",
+      "RAG",
+      "Embeddings",
+      "Streamlit"
+    ],
+    "results": [
+      "Cut the time needed to complete an analysis by ~9%.",
+      "Won the Efficiency Champion Award / Generative AI Idea Contest (2024)."
+    ],
+    "links": []
+  },
+  {
+    "slug": "tire-carcass-bead-geometry-cv",
+    "title": "Computer Vision System for Automated Tire Carcass Line and Bead Geometry Extraction",
+    "org": "Hankook Tire",
+    "period": "2022 – 2025",
+    "summary": "Computer vision logic that detects and measures internal tire components in cross-section images, replacing manual measurement.",
+    "highlight": "Replaced manual measurement · more consistent QA",
+    "categories": [
+      "Computer Vision",
+      "Industry ML"
+    ],
+    "tags": [
+      "OpenCV",
+      "Image measurement",
+      "Real-time"
+    ],
+    "cover": "carcass-en.png",
+    "gallery": [
+      "carcass-ko.png"
+    ],
+    "featured": null,
+    "confidential": true,
+    "problem": "Engineers measured the carcass line and bead shape in tire cross-section images by hand, which was slow and inconsistent between people.",
+    "approach": [
+      "Developed real-time computer vision logic to detect and extract the carcass line and bead geometry from digital cross-section images.",
+      "Turned the extracted shapes into measurements engineers could use directly."
+    ],
+    "stack": [
+      "Python",
+      "OpenCV",
+      "NumPy"
+    ],
+    "results": [
+      "Removed manual measurement.",
+      "Improved inspection consistency and QA accuracy."
+    ],
+    "links": []
+  },
+  {
+    "slug": "puncture-risk-survival-modeling",
+    "title": "Puncture Risk Forecasting Using Survival Modeling for Tire Durability Analytics",
+    "org": "Hankook Tire",
+    "period": "2022 – 2025",
+    "summary": "Deep survival models that forecast puncture probability across operating conditions, so durability problems are caught at design time.",
+    "highlight": "~15% fewer puncture-related market returns",
+    "categories": [
+      "Industry ML"
+    ],
+    "tags": [
+      "Deep survival",
+      "Risk modeling",
+      "Durability"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": true,
+    "problem": "Puncture durability was confirmed through long, costly endurance tests, and weaknesses sometimes only showed up as market returns.",
+    "approach": [
+      "Built deep survival networks on 1M+ samples and 300 design and test features.",
+      "Estimated puncture probability across operating conditions to support earlier design interventions."
+    ],
+    "stack": [
+      "Python",
+      "Deep survival networks"
+    ],
+    "results": [
+      "Reduced reliance on costly endurance testing.",
+      "Contributed to ~15% fewer puncture-related market returns."
+    ],
+    "links": []
+  },
+  {
+    "slug": "bead-unseating-load-prediction",
+    "title": "Bead Unseating (BUS) Load Test Outcome Prediction for Manufacturing Decision Support",
+    "org": "Hankook Tire",
+    "period": "2022 – 2025",
+    "summary": "An ensemble tree classifier that predicts pass/fail on the bead unseating load test before the physical test is run.",
+    "highlight": "~700K samples · fewer physical tests",
+    "categories": [
+      "Industry ML"
+    ],
+    "tags": [
+      "Ensemble trees",
+      "Classification",
+      "Manufacturing"
+    ],
+    "cover": "bus-en.png",
+    "gallery": [
+      "bus-ko.png"
+    ],
+    "featured": null,
+    "confidential": true,
+    "problem": "Every design candidate had to go through a physical BUS load test, which slowed design decisions.",
+    "approach": [
+      "Developed an ensemble tree model on ~700K samples and 300 features to predict BUS pass/fail outcomes.",
+      "Integrated the model into the internal prediction tools used by R&D engineers."
+    ],
+    "stack": [
+      "Python",
+      "Ensemble tree classifier",
+      "SQL"
+    ],
+    "results": [
+      "Reduced reliance on physical testing.",
+      "Faster, more confident design decisions."
+    ],
+    "links": []
+  },
+  {
+    "slug": "pinch-cut-endurance-prediction",
+    "title": "Pinch Cut Endurance Performance and Failure Status Prediction for Tire Durability Testing",
+    "org": "Hankook Tire",
+    "period": "2022 – 2025",
+    "summary": "A lightweight neural network that predicts pinch cut endurance and failure status early in design.",
+    "highlight": "~100 → 54 features with XAI",
+    "categories": [
+      "Industry ML"
+    ],
+    "tags": [
+      "Neural network",
+      "XAI",
+      "Durability"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": true,
+    "problem": "Pinch cut failures are found late in durability testing, after a lot of design effort has already been spent.",
+    "approach": [
+      "Built a lightweight neural network on ~700K samples.",
+      "Reduced ~100 features to 54 using explainable AI (XAI) feature selection."
+    ],
+    "stack": [
+      "Python",
+      "Neural networks",
+      "Explainable AI (XAI)"
+    ],
+    "results": [
+      "Early-stage decision support for endurance performance and failure risk."
+    ],
+    "links": []
+  },
+  {
+    "slug": "vehicle-tire-stiffness-prediction",
+    "title": "Vehicle-Level Tire Stiffness Prediction for Ride and Handling Analysis",
+    "org": "Hankook Tire",
+    "period": "2022 – 2025",
+    "summary": "A regression model that predicts side and front/rear tire stiffness to support ride and handling design.",
+    "highlight": "~100K samples · design optimization support",
+    "categories": [
+      "Industry ML"
+    ],
+    "tags": [
+      "Regression",
+      "Vehicle dynamics"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": true,
+    "problem": "Stiffness drives ride and handling, but measuring it for every design option is slow.",
+    "approach": [
+      "Built an ML regression model on ~100K samples and ~100 features to predict side and front/rear stiffness."
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn"
+    ],
+    "results": [
+      "Supported design optimization for ride and handling."
+    ],
+    "links": []
+  },
+  {
+    "slug": "weld-quality-defect-detection",
+    "title": "Advanced Deep Learning–Based Automated Weld Quality and Defect Detection for Industrial Applications",
+    "org": "Research",
+    "period": "2025",
+    "summary": "A customized YOLOv12 detector that classifies good welds, bad welds and defects from surface images in real time.",
+    "highlight": "Accepted at IEEE AIRC 2026",
+    "categories": [
+      "Computer Vision",
+      "Research"
+    ],
+    "tags": [
+      "YOLOv12",
+      "Attention",
+      "Industrial inspection"
+    ],
+    "cover": "weld.png",
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Manual weld inspection is slow and subjective, which leads to inconsistent quality decisions.",
+    "approach": [
+      "Customized YOLOv12: a CSPDarknet backbone with dual attention (SAM + CAM), a bidirectional PAN neck for multi-scale fusion, and a decoupled detection head.",
+      "Trained on a curated dataset of 2,151 labeled weld images under varied lighting and surface conditions.",
+      "Built the full workflow from data preparation to evaluation, producing inspection-ready outputs."
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Ultralytics YOLOv12",
+      "OpenCV"
+    ],
+    "results": [
+      "Strong detection accuracy and generalization across weld textures, lighting and defect types.",
+      "Accepted at IEEE AIRC 2026."
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Advanced-Deep-Learning-Based-Automated-Weld-Quality-and-Defect-Detection-for-Industrial-Applications"
+      }
+    ]
+  },
+  {
+    "slug": "gan-cnn-distracted-driver-detection",
+    "title": "Hybrid Deep Learning Framework for Distracted Driver Detection",
+    "org": "CAI Lab, Hanyang University (master's thesis)",
+    "period": "2021",
+    "summary": "A GAN generates synthetic driver images to balance the training data; a lightweight CNN then detects distraction day and night.",
+    "highlight": "RGB + thermal IR · real-time on low-cost hardware",
+    "categories": [
+      "Computer Vision",
+      "Research"
+    ],
+    "tags": [
+      "GANs",
+      "MobileNetV2",
+      "Synthetic data",
+      "Thermal IR"
+    ],
+    "cover": "gan-cnn-driver.png",
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Real distracted-driving data is sparse and imbalanced, and most systems only work in daylight.",
+    "approach": [
+      "Collected a naturalistic dataset in a real vehicle using RGB and thermal IR cameras.",
+      "Trained a GAN to generate synthetic distracted-driver images and added them to the training set.",
+      "Classified driver state with a CNN (MobileNetV2) and tested it on real-time data."
+    ],
+    "stack": [
+      "Python",
+      "GANs",
+      "MobileNetV2",
+      "OpenCV"
+    ],
+    "results": [
+      "GAN-generated images improved class balance, robustness and generalization.",
+      "Verified real-time, low-cost operation suitable for ADAS."
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/CNN-GAN-Based-Distracted-Driver-Recognition"
+      }
+    ]
+  },
+  {
+    "slug": "cloud-reliability-log-anomaly-detection",
+    "title": "Cloud Reliability Analysis with Log-Based Anomaly Detection",
+    "org": "Johns Hopkins University",
+    "period": "2025",
+    "summary": "An end-to-end anomaly detection pipeline and operator dashboard for HDFS system logs.",
+    "highlight": "575K+ block traces · published at IEEE SATC 2026",
+    "categories": [
+      "Research"
+    ],
+    "tags": [
+      "Anomaly detection",
+      "Log analytics",
+      "Dashboard"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Distributed systems produce huge volumes of logs, and operators need to spot failures early without reading them by hand.",
+    "approach": [
+      "Built an anomaly detection pipeline on 575K+ HDFS block traces with 29 event templates, using structured logs from LogHub.",
+      "Engineered sequence- and count-based features for scalable training and evaluation.",
+      "Produced an operator-facing dashboard with anomaly scores, thresholds and drill-down views."
+    ],
+    "stack": [
+      "Python",
+      "LogHub (HDFS)",
+      "Anomaly detection",
+      "Dashboards"
+    ],
+    "results": [
+      "Supported reliability workflows and threshold trade-off analysis.",
+      "First-author paper at IEEE SATC 2026."
+    ],
+    "links": [
+      {
+        "label": "Paper (IEEE)",
+        "url": "https://ieeexplore.ieee.org/document/11542427/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Cloud-Reliability-Analysis-With-Log-Based-Anomaly-Detection-"
+      }
+    ]
+  },
+  {
+    "slug": "substance-use-relapse-prediction",
+    "title": "Analysis and Prediction of Relapse Likelihood for Substance Use Disorders",
+    "org": "Johns Hopkins University (course project)",
+    "period": "2025",
+    "summary": "An explainable ensemble model that predicts relapse risk after substance use treatment from national survey data.",
+    "highlight": "Recall 0.89 · AUC 0.989 on ~102K records",
+    "categories": [
+      "Healthcare AI",
+      "Research"
+    ],
+    "tags": [
+      "Ensemble ML",
+      "SHAP",
+      "Public health",
+      "Imbalanced data"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Relapse after substance use treatment is common, and identifying high-risk people early could focus follow-up care where it matters most.",
+    "approach": [
+      "Used the National Survey on Drug Use and Health (NSDUH) 2022–2023: 100K+ respondents and ~2,400 variables per year.",
+      "Cleaned and reduced features (missingness, low variance, Isolation Forest outliers, correlation filtering) to 53 features, with care to avoid data leakage.",
+      "Trained neural network, random forest, extra trees, gradient boosting and XGBoost models, then combined the top five in a soft-voting ensemble.",
+      "Explained predictions with SHAP."
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "XGBoost",
+      "SHAP"
+    ],
+    "results": [
+      "Ensemble: accuracy 0.953, recall 0.890, F1 0.864, AUC 0.989.",
+      "Substance use severity and early age of initiation were strong predictors of relapse."
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/Analysis-and-Prediction-of-Relapse-Likelihood-After-Substance-Use-Treatment"
+      }
+    ]
+  },
+  {
+    "slug": "multilingual-mt-quality-estimation",
+    "title": "A Multilingual Approach to Reference-Free Quality Estimation in Machine Translation",
+    "org": "Johns Hopkins University (course project)",
+    "period": "2025",
+    "summary": "Predicting how good a machine translation is without a human reference, across three language pairs.",
+    "highlight": "en–de · ro–en · si–en",
+    "categories": [
+      "LLM / Agents",
+      "Research"
+    ],
+    "tags": [
+      "NLP",
+      "LaBSE",
+      "XLM-R",
+      "Transformers"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "Checking translation quality normally needs a human reference translation, which usually doesn't exist in production.",
+    "approach": [
+      "Built a pipeline over English–German, Romanian–English and Sinhala–English data.",
+      "Extracted simple text features plus multilingual sentence embeddings (LaBSE, XLM-R).",
+      "Compared classical regressors with fine-tuned transformer models to predict quality scores."
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "sentence-transformers",
+      "XGBoost"
+    ],
+    "results": [
+      "An end-to-end, reproducible pipeline from EDA to evaluation across all three language pairs."
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/A-Multilingual-Approach-to-Reference-Free-Quality-Estimation-in-Machine-Translation"
+      }
+    ]
+  },
+  {
+    "slug": "programmatic-agents-md",
+    "title": "Programmatic AGENTS.md Generation and Evaluation",
+    "org": "Personal project",
+    "period": "2026",
+    "summary": "A generator for AGENTS.md files plus an evaluation harness that measures whether they actually help coding agents.",
+    "highlight": "4.5% fewer agent turns than no guidance",
+    "categories": [
+      "LLM / Agents"
+    ],
+    "tags": [
+      "Coding agents",
+      "Claude Code",
+      "LLM evaluation"
+    ],
+    "cover": null,
+    "gallery": [],
+    "featured": null,
+    "confidential": false,
+    "problem": "AGENTS.md files are supposed to help coding agents work in a repo, but there's little evidence on what a good one contains or whether it helps.",
+    "approach": [
+      "Built a programmatic generator (gather facts, verify commands, synthesize) and a naive single-pass baseline.",
+      "Built an evaluation harness that runs Claude Code on 6 tasks under several conditions, with pass/fail checkers and an LLM judge.",
+      "Iterated the generator three times."
+    ],
+    "stack": [
+      "Python",
+      "Claude Code",
+      "LLM-as-judge"
+    ],
+    "results": [
+      "The final version reduced mean agent turns by 4.5% vs. no guidance.",
+      "Matched the claude /init file at about 65% of its token budget. Small study: one target repo (pallets/click), 3 runs per cell."
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/thom22/programmatic-agents-md"
+      }
+    ]
+  }
+]

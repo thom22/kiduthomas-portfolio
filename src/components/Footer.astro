@@ -1,0 +1,12 @@
+---
+import { profile } from '../lib/data';
+import SocialLinks from './SocialLinks.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="container-page flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {profile.name} · {profile.location}</p>
+    <SocialLinks />
+  </div>
+</footer>

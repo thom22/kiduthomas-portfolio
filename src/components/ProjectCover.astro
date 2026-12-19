@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/data';
+import { projectImage, isPhoto, sizesFor } from '../lib/images';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const img = projectImage(project.cover);
+const photo = isPhoto(project.cover);
+const alt = project.coverAlt ?? `${project.title}: architecture diagram`;
+---
+
+{
+  img ? (
+    <div class:list={['aspect-[16/10] overflow-hidden border-b border-line', photo ? '' : 'bg-white']}>
+      <Image
+        src={img}
+        alt={alt}
+        widths={sizesFor(img.width, [480, 720, 960, 1280])}
+        sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+        loading={eager ? 'eager' : 'lazy'}
+        format="webp"
+        quality={photo ? 85 : 100}
+        class:list={['h-full w-full', photo ? 'object-cover' : 'object-contain p-4']}
+      />
+    </div>
+  ) : (
+    /* No image yet: a plain typographic cover in the same proportions. */
+    <div class="flex aspect-[16/10] flex-col justify-between border-b border-line bg-accent-soft p-6" aria-hidden="true">
+      <span class="eyebrow">{project.org}</span>
+      <span class="max-w-[90%] text-lg leading-snug font-semibold text-accent">{project.title}</span>
+    </div>
+  )
+}

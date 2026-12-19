@@ -1,0 +1,52 @@
+[
+  {
+    "skill": "LLMs & Agents",
+    "experience": ["jhu-bloomberg", "jh-bayview", "hankook"],
+    "projects": ["clinical-message-triage", "policy-regulatory-intelligence-extraction", "rag-predictive-analytics-assistant", "programmatic-agents-md", "multilingual-mt-quality-estimation"]
+  },
+  {
+    "skill": "Computer Vision",
+    "experience": ["hankook", "cai-lab"],
+    "projects": ["brain-tumor-detection-mri", "driver-activity-recognition", "gan-cnn-distracted-driver-detection", "weld-quality-defect-detection", "tire-carcass-bead-geometry-cv"]
+  },
+  {
+    "skill": "Healthcare AI",
+    "experience": ["jhu-bloomberg", "jh-bayview"],
+    "projects": ["clinical-message-triage", "complication-status-prediction", "colorectal-cancer-immunotherapy", "brain-tumor-detection-mri", "policy-regulatory-intelligence-extraction", "graph-entity-resolution", "substance-use-relapse-prediction"]
+  },
+  {
+    "skill": "Time Series & Survival",
+    "experience": ["jh-bayview", "hankook"],
+    "projects": ["complication-status-prediction", "puncture-risk-survival-modeling"]
+  },
+  {
+    "skill": "Tabular ML & Ensembles",
+    "experience": ["hankook"],
+    "projects": ["tire-plunger-performance-prediction", "bead-unseating-load-prediction", "pinch-cut-endurance-prediction", "vehicle-tire-stiffness-prediction", "colorectal-cancer-immunotherapy", "substance-use-relapse-prediction"]
+  },
+  {
+    "skill": "Explainable AI",
+    "experience": ["hankook"],
+    "projects": ["tire-plunger-performance-prediction", "pinch-cut-endurance-prediction", "substance-use-relapse-prediction"]
+  },
+  {
+    "skill": "Big Data (PySpark / Databricks)",
+    "experience": ["jh-bayview", "hankook"],
+    "projects": ["complication-status-prediction", "cloud-reliability-log-anomaly-detection"]
+  },
+  {
+    "skill": "Deployment & MLOps",
+    "experience": ["hankook", "cai-lab"],
+    "projects": ["tire-plunger-performance-prediction", "rag-predictive-analytics-assistant", "driver-activity-recognition", "colorectal-cancer-immunotherapy"]
+  },
+  {
+    "skill": "Data Pipelines & Entity Resolution",
+    "experience": ["jhu-bloomberg"],
+    "projects": ["policy-regulatory-intelligence-extraction", "graph-entity-resolution"]
+  },
+  {
+    "skill": "Published Research",
+    "experience": ["cai-lab", "jhu-bloomberg", "jh-bayview"],
+    "projects": ["brain-tumor-detection-mri", "driver-activity-recognition", "colorectal-cancer-immunotherapy", "weld-quality-defect-detection", "cloud-reliability-log-anomaly-detection", "clinical-message-triage"]
+  }
+]

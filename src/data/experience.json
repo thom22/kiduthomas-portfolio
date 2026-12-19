@@ -1,0 +1,88 @@
+[
+  {
+    "id": "jhu-bloomberg",
+    "role": "AI Research Assistant",
+    "org": "Johns Hopkins Bloomberg School of Public Health",
+    "location": "Baltimore, USA",
+    "period": "Sep 2025 – Present",
+    "image": "hopkins",
+    "summary": "Building agentic AI pipelines that turn large policy and regulatory document collections into analysis-ready research datasets.",
+    "highlights": [
+      "Architected an agentic pipeline (Python + OCR + LLMs) that ingests HTML, PDFs and scanned text and turns policy documents into structured, analysis-ready data.",
+      "Improved structured extraction quality by ~13% through evaluation slices, error analysis and prompt iteration.",
+      "Co-authored the public Medicaid HCBS 1915(c) Waiver Atlas dataset, used by 700+ users.",
+      "Built graph-based entity resolution unifying 150K+ multi-source records into ownership networks for ~25,000 organizations."
+    ],
+    "tags": [
+      "LLMs",
+      "OCR",
+      "Agentic AI",
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "id": "jh-bayview",
+    "role": "AI Engineering Intern",
+    "org": "Johns Hopkins Bayview Medical Center",
+    "location": "Baltimore, USA",
+    "period": "Apr 2025 – Aug 2025",
+    "image": "hopkins",
+    "summary": "Built LLM systems for clinical message triage and scalable ML for complication-status prediction, with clinician validation built in.",
+    "highlights": [
+      "Delivered LLM-based triage models and a UI that classify patient messages by urgency, sender and category, improving message-handling efficiency by 20%+.",
+      "Built a replay and evaluation framework over historical messages to validate behavior safely before EHR integration.",
+      "Engineered a PySpark/Databricks time-series pipeline that ranks complication cases for documentation review, improving predictive performance by ~7%.",
+      "De-identified clinical data with spaCy and other NLP tools, following data-governance and responsible-AI practice."
+    ],
+    "tags": [
+      "LLMs",
+      "PySpark",
+      "Databricks",
+      "spaCy",
+      "Healthcare"
+    ]
+  },
+  {
+    "id": "hankook",
+    "role": "AI Research Engineer",
+    "org": "Hankook Tire",
+    "location": "South Korea",
+    "period": "Feb 2022 – Jan 2025",
+    "image": "hankook",
+    "summary": "Built and deployed production ML and computer vision systems that R&D engineers used to predict tire performance, durability and risk.",
+    "highlights": [
+      "Led development and deployment of 5+ ML/DL models (ensembles, time-series, deep survival, computer vision), cutting physical testing time by 15–20%.",
+      "Owned end-to-end ML systems on 700K–1M+ samples for 200+ internal R&D users, from SQL data collection to monitoring.",
+      "Launched an LLM/RAG analytics assistant that cut analysis time by ~9%, winning the 2024 Generative AI Idea Contest.",
+      "Shipped serverless AI components with AWS Lambda and Amazon Bedrock, deployed with FastAPI, Docker and CI/CD."
+    ],
+    "tags": [
+      "Python",
+      "PyTorch",
+      "AWS",
+      "Azure",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "cai-lab",
+    "role": "Graduate Research Assistant",
+    "org": "CAI Research Lab, Hanyang University",
+    "location": "Seoul, South Korea",
+    "period": "Sep 2019 – Aug 2021",
+    "image": "cai-lab",
+    "summary": "Led real-time driver activity recognition research for ADAS, working with RGB and thermal IR video in real vehicles.",
+    "highlights": [
+      "Designed a real-time driver activity recognition system (RGB + thermal IR, day and night) that improved on existing solutions by 6%.",
+      "Validated on 35 real drivers and deployed on NVIDIA Jetson Xavier; resulted in a first-author paper in Applied Sciences (MDPI).",
+      "Used GAN-based synthetic data to handle sparse and imbalanced classes (master's thesis)."
+    ],
+    "tags": [
+      "Computer Vision",
+      "Deep Learning",
+      "GANs",
+      "Edge AI"
+    ]
+  }
+]

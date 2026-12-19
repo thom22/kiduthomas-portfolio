@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import ContactSection from '../components/ContactSection.astro';
+import portrait from '../assets/profile/main.jpg';
+import { sizesFor } from '../lib/images';
+import { profile, experience, publications, projects, skillMap } from '../lib/data';
+
+const published = publications.filter((p) => p.status === 'Published').length;
+const accepted = publications.filter((p) => p.status === 'Accepted').length;
+---
+
+<Base title="About Me" description={`About ${profile.name}: ${profile.title}. Education, experience, skills and publications.`}>
+  <!-- Intro -->
+  <section class="container-page grid gap-12 pt-14 md:grid-cols-[1fr_1.6fr] md:pt-20">
+    <div class="mx-auto w-full max-w-xs md:max-w-none">
+      <Image
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        widths={sizesFor(portrait.width, [480, 720, 960])}
+        quality={90}
+        sizes="(min-width: 768px) 35vw, 80vw"
+        format="webp"
+        loading="eager"
+        class="aspect-[4/5] w-full rounded-lg border border-line object-cover object-top"
+      />
+    </div>
+    <div>
+      <p class="eyebrow">About me</p>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{profile.name}</h1>
+      <p class="mt-1 text-lg text-muted">{profile.title} · {profile.location}</p>
+      <div class="mt-6 space-y-4 text-[17px] leading-relaxed">
+        {profile.longBio.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {
+          profile.resumeUrl ? (
+            <a href={profile.resumeUrl} class="btn-primary" download>
+              Download Resume (PDF)
+            </a>
+          ) : (
+            <span class="btn border border-dashed border-line text-muted" title="Resume PDF coming soon">
+              Resume coming soon
+            </span>
+          )
+        }
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="container-page mt-24" aria-labelledby="education">
+    <p class="eyebrow">Education</p>
+    <h2 id="education" class="h-section mt-2">Education</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {
+        profile.education.map((e) => (
+          <article class="reveal rounded-lg border border-line bg-surface p-6">
+            {e.period && <p class="text-sm text-muted">{e.period}</p>}
+            <h3 class="mt-1 font-semibold">{e.degree}</h3>
+            <p class="text-[15px]">{e.school}</p>
+            <p class="text-sm text-muted">{e.location}</p>
+            {e.detail && <p class="mt-3 text-sm font-medium">{e.detail}</p>}
+            {e.coursework.length > 0 && (
+              <p class="mt-3 text-sm text-muted">
+                <span class="text-fg">Coursework:</span> {e.coursework.join(', ')}
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="container-page mt-24 scroll-mt-24" aria-labelledby="exp-title">
+    <p class="eyebrow">Experience</p>
+    <h2 id="exp-title" class="h-section mt-2">Experience</h2>
+    <div class="mt-8">
+      <Timeline items={experience} variant="full" />
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="container-page mt-24" aria-labelledby="skills-title">
+    <p class="eyebrow">Skills</p>
+    <h2 id="skills-title" class="h-section mt-2">Skills</h2>
+    <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        profile.skills.map((g) => (
+          <div class="reveal">
+            <h3 class="border-b border-line pb-2 font-semibold">{g.group}</h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {g.items.map((s) => (
+                <li class="tag">{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Skill explorer: pick a skill to see where it was used -->
+  <section class="container-page mt-24" aria-labelledby="map-title">
+    <p class="eyebrow">Career map</p>
+    <h2 id="map-title" class="h-section mt-2">Where I've used each skill</h2>
+    <p class="mt-2 max-w-2xl text-muted">Pick a skill to highlight the roles and projects where I used it.</p>
+
+    <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Skills">
+      {
+        skillMap.map((s, i) => (
+          <button
+            type="button"
+            class="skill-btn rounded-full border border-line px-3 py-1.5 text-sm transition-colors hover:border-fg aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white dark:aria-pressed:text-[#121314]"
+            aria-pressed="false"
+            data-skill={i}
+          >
+            {s.skill}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-[1fr_1.6fr]" id="career-map" data-map={JSON.stringify(skillMap)}>
+      <div>
+        <h3 class="text-sm font-medium text-muted">Roles</h3>
+        <ul class="mt-3 space-y-2">
+          {
+            experience.map((e) => (
+              <li class="map-item rounded-md border border-line bg-surface px-4 py-3 transition-opacity" data-kind="exp" data-id={e.id}>
+                <p class="text-sm font-medium">{e.role}</p>
+                <p class="text-sm text-muted">{e.org}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-medium text-muted">Projects</h3>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {
+            projects.map((p) => (
+              <li class="map-item transition-opacity" data-kind="proj" data-id={p.slug}>
+                <a
+                  href={`/works/${p.slug}`}
+                  class="block h-full rounded-md border border-line bg-surface px-4 py-3 text-sm hover:border-accent"
+                >
+                  {p.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-muted" aria-live="polite" id="map-status"></p>
+  </section>
+
+  <!-- Publications -->
+  <section class="container-page mt-24" aria-labelledby="pubs-title">
+    <p class="eyebrow">Research</p>
+    <h2 id="pubs-title" class="h-section mt-2">Publications</h2>
+    <p class="mt-2 text-muted">{published} published · {accepted} accepted</p>
+    <ol class="mt-8 divide-y divide-line border-y border-line">
+      {
+        publications.map((p) => (
+          <li class="reveal py-5">
+            <p class="font-medium">
+              {p.url ? (
+                <a href={p.url} class="hover:text-accent" target="_blank" rel="noopener noreferrer">
+                  {p.title}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                p.title
+              )}
+            </p>
+            <p class="mt-1 text-sm text-muted">{p.authors}</p>
+            <p class="mt-1 text-sm">
+              <span class="italic">{p.venue}</span>
+              {p.year && `, ${p.year}`}
+              {p.status !== 'Published' && <span class="tag ml-2">{p.status}</span>}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Awards -->
+  <section class="container-page mt-24" aria-labelledby="awards-title">
+    <p class="eyebrow">Recognition</p>
+    <h2 id="awards-title" class="h-section mt-2">Awards</h2>
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        profile.awards.map((a) => (
+          <li class="reveal rounded-lg border border-line bg-surface p-6">
+            <p class="text-sm text-muted">
+              {a.org} · {a.year}
+            </p>
+            <p class="mt-1 font-semibold">{a.title}</p>
+            <p class="mt-2 text-sm text-muted">{a.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ContactSection />
+</Base>
+
+<script>
+  type Entry = { skill: string; experience: string[]; projects: string[] };
+  const root = document.getElementById('career-map');
+  const map: Entry[] = JSON.parse(root?.dataset.map ?? '[]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.skill-btn');
+  const items = document.querySelectorAll<HTMLElement>('.map-item');
+  const status = document.getElementById('map-status');
+
+  function select(index: number | null) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.skill) === index)));
+    if (index === null) {
+      items.forEach((el) => el.classList.remove('opacity-30'));
+      if (status) status.textContent = '';
+      return;
+    }
+    const entry = map[index];
+    let roles = 0;
+    let projs = 0;
+    items.forEach((el) => {
+      const list = el.dataset.kind === 'exp' ? entry.experience : entry.projects;
+      const on = list.includes(el.dataset.id ?? '');
+      el.classList.toggle('opacity-30', !on);
+      if (on) el.dataset.kind === 'exp' ? roles++ : projs++;
+    });
+    if (status) status.textContent = `${entry.skill}: ${roles} roles and ${projs} projects highlighted.`;
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const i = Number(b.dataset.skill);
+      select(b.getAttribute('aria-pressed') === 'true' ? null : i);
+    }),
+  );
+</script>

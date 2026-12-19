@@ -1,0 +1,36 @@
+---
+import { profile } from '../lib/data';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+const c = profile.contact;
+
+const links = [
+  { label: 'Email', href: `mailto:${c.email}`, path: 'M3 6h18v12H3z M3 7l9 6 9-6' },
+  { label: 'LinkedIn', href: c.linkedin, path: 'M4 9h3v11H4z M5.5 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z M10 9h3v1.6c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.7 3.6 4.4V20h-3v-6c0-1.4-.4-2.4-1.8-2.4S13 12.7 13 14v6h-3z' },
+  { label: 'GitHub', href: c.github, path: 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21' },
+  { label: 'Medium', href: c.medium, path: 'M3 6.5 5 9v8l-2 2.5h6L7 17V10l5 10.5L16.5 10v8l-1.5 1.5h6L19.5 18V7L21 5.5h-4.5L12.6 15 8.5 5.5H3z' },
+];
+---
+
+<ul class={`flex items-center gap-1 ${className}`}>
+  {
+    links.map((l) => (
+      <li>
+        <a
+          href={l.href}
+          class="inline-flex rounded-md p-2 text-muted transition-colors hover:text-accent"
+          aria-label={l.label}
+          title={l.label}
+          {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d={l.path} />
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ul>

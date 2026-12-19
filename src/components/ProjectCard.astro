@@ -1,0 +1,44 @@
+---
+import type { Project } from '../lib/data';
+import { categoryId } from '../lib/data';
+import ProjectCover from './ProjectCover.astro';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const href = `/works/${project.slug}`;
+---
+
+<article
+  class="card group reveal relative flex flex-col overflow-hidden"
+  data-categories={project.categories.map(categoryId).join(' ')}
+>
+  <ProjectCover project={project} eager={eager} />
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <p class="eyebrow">{project.org}</p>
+    <h3 class="text-base leading-snug font-semibold">
+      <!-- The stretched link makes the whole card clickable while keeping one tab stop. -->
+      <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">
+        {project.title}
+      </a>
+    </h3>
+    <p class="text-sm text-muted">{project.summary}</p>
+    {project.highlight && <p class="text-sm font-medium">{project.highlight}</p>}
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
+      {project.tags.slice(0, 4).map((t) => <li class="tag">{t}</li>)}
+    </ul>
+    <span class="text-sm font-medium text-accent">
+      View project <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+    </span>
+  </div>
+</article>
+
+<style>
+  /* Show the focus ring on the whole card when its link is focused. */
+  article:has(a:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+</style>

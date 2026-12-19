@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about-me", "destination": "/about", "permanent": true },
+    { "source": "/about-me/:path*", "destination": "/about", "permanent": true },
+    { "source": "/blog-2", "destination": "/blogs", "permanent": true },
+    { "source": "/blog-2/:path*", "destination": "/blogs", "permanent": true },
+    { "source": "/blog", "destination": "/blogs", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/blogs", "permanent": true },
+    { "source": "/sample-page", "destination": "/", "permanent": true },
+    { "source": "/header", "destination": "/", "permanent": true },
+    { "source": "/category/:path*", "destination": "/blogs", "permanent": true },
+    { "source": "/tag/:path*", "destination": "/blogs", "permanent": true },
+    { "source": "/author/:path*", "destination": "/about", "permanent": true },
+    { "source": "/feed", "destination": "https://medium.com/feed/@thomaskidu", "permanent": true },
+    { "source": "/feed/:path*", "destination": "https://medium.com/feed/@thomaskidu", "permanent": true },
+    { "source": "/comments/feed", "destination": "/blogs", "permanent": true },
+    { "source": "/wp-admin/:path*", "destination": "/", "permanent": true },
+    { "source": "/wp-login.php", "destination": "/", "permanent": true },
+    { "source": "/wp-content/:path*", "destination": "/", "permanent": true },
+    { "source": "/wp-json/:path*", "destination": "/", "permanent": true },
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "p" }], "destination": "/blogs", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "page_id" }], "destination": "/about", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "cat" }], "destination": "/blogs", "permanent": true }
+  ]
+}

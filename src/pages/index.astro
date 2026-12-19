@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Timeline from '../components/Timeline.astro';
+import ContactSection from '../components/ContactSection.astro';
+import portrait from '../assets/profile/main.jpg';
+import { sizesFor } from '../lib/images';
+import { profile, experience, featuredProjects, projects } from '../lib/data';
+import { getAllPosts, formatDate } from '../lib/blog';
+
+const posts = (await getAllPosts()).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: 'https://kiduthomas.com',
+  email: `mailto:${profile.contact.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Baltimore', addressRegion: 'MD', addressCountry: 'US' },
+  alumniOf: ['Johns Hopkins University', 'Hanyang University'],
+  sameAs: [profile.contact.linkedin, profile.contact.github, profile.contact.medium],
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="container-page grid items-center gap-12 pt-14 pb-16 md:grid-cols-[1.25fr_1fr] md:pt-20">
+    <div>
+      <p class="eyebrow">{profile.location}</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{profile.name}</h1>
+      <p class="mt-2 text-xl text-muted sm:text-2xl">{profile.title}</p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed">{profile.valueStatement}</p>
+      <p class="mt-3 max-w-xl text-muted">{profile.shortBio}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/works" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-sm md:max-w-none">
+      <Image
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        widths={sizesFor(portrait.width, [480, 720, 960])}
+        quality={90}
+        sizes="(min-width: 768px) 40vw, 90vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/5] w-full rounded-lg border border-line object-cover object-top"
+      />
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="container-page" aria-label="At a glance">
+    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
+      {
+        profile.stats.map((s) => (
+          <div class="bg-surface p-6">
+            <dt class="text-sm text-muted">{s.label}</dt>
+            <dd class="mt-1 text-3xl font-semibold tracking-tight" data-count={s.value}>
+              {s.value}
+            </dd>
+            <dd class="mt-2 text-sm text-muted">{s.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Featured work -->
+  <section class="container-page mt-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="h-section mt-2">Featured projects</h2>
+      </div>
+      <a href="/works" class="link text-sm font-medium">See all {projects.length} projects →</a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredProjects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="container-page mt-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 class="h-section mt-2">Where I've worked</h2>
+      </div>
+      <a href="/about#experience" class="link text-sm font-medium">Full experience →</a>
+    </div>
+    <div class="mt-8 max-w-3xl">
+      <Timeline items={experience} variant="short" />
+    </div>
+  </section>
+
+  <!-- Latest writing -->
+  {
+    posts.length > 0 && (
+      <section class="container-page mt-24">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Writing</p>
+            <h2 class="h-section mt-2">Latest posts</h2>
+          </div>
+          <a href="/blogs" class="link text-sm font-medium">All posts →</a>
+        </div>
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {posts.map((p) => (
+            <li class="reveal">
+              <a
+                href={p.url}
+                class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                {...(p.source === 'medium' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <span class="font-medium group-hover:text-accent">{p.title}</span>
+                <span class="shrink-0 text-sm text-muted">{formatDate(p.date)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <ContactSection />
+</Base>
+
+<script>
+  // Count the stat numbers up once when they first appear (skipped for reduced motion).
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        io.unobserve(el);
+        const raw = el.dataset.count ?? '';
+        const m = raw.match(/^(\D*)(\d+)(.*)$/);
+        if (!m) continue;
+        const [, pre, num, post] = m;
+        const end = Number(num);
+        const start = performance.now();
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - start) / 900);
+          el.textContent = `${pre}${Math.round(end * (1 - Math.pow(1 - k, 3)))}${post}`;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    });
+    els.forEach((el) => io.observe(el));
+  }
+</script>

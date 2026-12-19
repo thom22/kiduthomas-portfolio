@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllPosts, formatDate } from '../../lib/blog';
+import { profile } from '../../lib/data';
+
+const posts = await getAllPosts();
+---
+
+<Base title="Blogs" description="Writing on machine learning, LLMs, RAG, data analysis and AI tooling.">
+  <section class="container-page pt-14 md:pt-20">
+    <p class="eyebrow">Blogs</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Writing</h1>
+    <p class="mt-3 max-w-2xl text-muted">
+      Practical notes on machine learning, LLMs and data work. Most posts are on
+      <a href={profile.contact.medium} class="link" target="_blank" rel="noopener noreferrer">Medium</a>.
+    </p>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-12 text-muted">
+          No posts to show right now. Read them on{' '}
+          <a href={profile.contact.medium} class="link">
+            Medium
+          </a>
+          .
+        </p>
+      ) : (
+        <ul class="mt-10 grid gap-6 md:grid-cols-2">
+          {posts.map((p) => (
+            <li class="card reveal relative flex flex-col overflow-hidden sm:flex-row md:flex-col lg:flex-row">
+              {p.image && (
+                <img
+                  src={p.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="320"
+                  height="200"
+                  class="aspect-[16/10] w-full shrink-0 border-b border-line object-cover sm:w-48 sm:border-r sm:border-b-0 md:w-full md:border-r-0 md:border-b lg:w-48 lg:border-r lg:border-b-0"
+                />
+              )}
+              <div class="flex flex-1 flex-col gap-2 p-5">
+                <p class="text-sm text-muted">
+                  {formatDate(p.date)} · {p.source === 'medium' ? 'Medium' : 'On this site'}
+                </p>
+                <h2 class="leading-snug font-semibold">
+                  <a
+                    href={p.url}
+                    class="after:absolute after:inset-0"
+                    {...(p.source === 'medium' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {p.title}
+                    {p.source === 'medium' && <span class="sr-only"> (opens Medium in a new tab)</span>}
+                  </a>
+                </h2>
+                <p class="line-clamp-3 text-sm text-muted">{p.excerpt}</p>
+                {p.tags.length > 0 && (
+                  <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
+                    {p.tags.map((t) => (
+                      <li class="tag">{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</Base>

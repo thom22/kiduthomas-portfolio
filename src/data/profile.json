@@ -1,0 +1,187 @@
+{
+  "name": "Thomas Kidu",
+  "title": "Applied Data Scientist & AI Engineer",
+  "location": "Baltimore, MD",
+  "valueStatement": "I build ML and LLM systems that people actually use, in hospitals, factories and research labs.",
+  "shortBio": "Applied data scientist and AI engineer with 5+ years across industry and research. I've shipped production ML at Hankook Tire, built LLM and clinical ML pipelines at Johns Hopkins, and published work in computer vision and healthcare AI.",
+  "longBio": [
+    "I'm an applied data scientist and AI engineer focused on building ML systems that get used in real settings. My work spans manufacturing, healthcare and research: from deploying predictive and computer vision models for tire R&D, to building LLM-based and clinical ML pipelines for public health and hospital teams at Johns Hopkins.",
+    "At Hankook Tire I owned end-to-end ML systems on 700K–1M+ samples, serving 200+ internal R&D users, and cut physical testing time by 15–20%. At Johns Hopkins I've built LLM triage tools for patient portal messages, time-series risk models on EHR data, and agentic document pipelines behind a public Medicaid policy dataset.",
+    "I enjoy working where modeling meets real-world constraints: noisy data, safety-critical decisions and users who aren't ML experts. I care about turning complex data into reliable, understandable systems that support better decisions. I hold an MSE in Data Science from Johns Hopkins University."
+  ],
+  "stats": [
+    {
+      "value": "5+",
+      "label": "Years of experience",
+      "detail": "About 3 years in industry and 2+ years in research"
+    },
+    {
+      "value": "~30",
+      "label": "Projects",
+      "detail": "Across industry, research and academia"
+    },
+    {
+      "value": "8+",
+      "label": "Publications",
+      "detail": "IEEE, MDPI, JMIR, CMES and more"
+    }
+  ],
+  "contact": {
+    "email": "thomaslearn229@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/thomaskidu",
+    "github": "https://github.com/thom22",
+    "medium": "https://medium.com/@thomaskidu"
+  },
+  "resumeUrl": null,
+  "education": [
+    {
+      "degree": "MSE in Data Science",
+      "school": "Johns Hopkins University",
+      "location": "Baltimore, USA",
+      "period": "Jan 2025 – May 2026",
+      "detail": "GPA 3.87 / 4.0",
+      "coursework": [
+        "Data Mining",
+        "Artificial Intelligence",
+        "Statistical Methods & Data Analysis",
+        "Cloud Computing",
+        "Nonlinear Optimization",
+        "Machine Translation",
+        "Computational Biology & Bioinformatics"
+      ]
+    },
+    {
+      "degree": "MSc in Mechatronics Engineering",
+      "school": "Hanyang University",
+      "location": "Seoul, South Korea",
+      "period": "Sep 2019 – Aug 2021",
+      "detail": "GPA 4.0 / 4.0",
+      "coursework": [
+        "Reinforcement Learning",
+        "Machine Learning",
+        "Internet of Things",
+        "Queuing Theory"
+      ]
+    },
+    {
+      "degree": "BSc in Electromechanical Engineering",
+      "school": "Addis Ababa Science & Technology University",
+      "location": "Addis Ababa, Ethiopia",
+      "period": "",
+      "detail": "",
+      "coursework": []
+    }
+  ],
+  "awards": [
+    {
+      "title": "Efficiency Champion Award — Generative AI Idea Contest Winner",
+      "org": "Hankook Tire",
+      "year": "2024",
+      "detail": "For the LLM-powered predictive analytics assistant."
+    },
+    {
+      "title": "Digital Expert Credential",
+      "org": "Hankook Tire",
+      "year": "2023",
+      "detail": "For high-impact AI/data contributions and ML-driven automation."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Machine Learning & Deep Learning",
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "scikit-learn",
+        "XGBoost",
+        "LightGBM",
+        "Ensembles & uncertainty",
+        "Time-series forecasting",
+        "Survival analysis",
+        "GANs",
+        "Transformers",
+        "SHAP / XAI",
+        "Anomaly detection"
+      ]
+    },
+    {
+      "group": "Computer Vision",
+      "items": [
+        "Object detection (YOLO)",
+        "OpenCV",
+        "Spatio-temporal CNNs",
+        "Medical imaging",
+        "Thermal IR + RGB",
+        "Image measurement",
+        "Edge inference (Jetson Xavier)"
+      ]
+    },
+    {
+      "group": "LLMs & Agentic AI",
+      "items": [
+        "LLM pipelines",
+        "AI agents",
+        "RAG",
+        "Embeddings & vector DBs",
+        "LangChain",
+        "LangGraph",
+        "LangSmith",
+        "Hugging Face",
+        "OpenAI API",
+        "Tool calling",
+        "Structured outputs",
+        "MCP",
+        "LLM evaluation"
+      ]
+    },
+    {
+      "group": "Deployment & MLOps",
+      "items": [
+        "FastAPI",
+        "Docker",
+        "CI/CD",
+        "Streamlit",
+        "React",
+        "Model monitoring",
+        "Retraining",
+        "AWS (SageMaker, Lambda, Bedrock)",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "group": "Data Engineering",
+      "items": [
+        "PySpark",
+        "Databricks",
+        "SQL",
+        "PostgreSQL",
+        "Snowflake",
+        "ETL pipelines",
+        "OCR",
+        "spaCy",
+        "Entity resolution",
+        "Tableau",
+        "Power BI"
+      ]
+    },
+    {
+      "group": "Languages & Tools",
+      "items": [
+        "Python",
+        "SQL",
+        "R",
+        "Java",
+        "TypeScript",
+        "JavaScript",
+        "Bash",
+        "Git / GitHub",
+        "Linux",
+        "Jupyter",
+        "Claude Code",
+        "Cursor"
+      ]
+    }
+  ]
+}

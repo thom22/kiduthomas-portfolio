@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Dark mode is class-based so the toggle (not the OS setting) decides. Light is the default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-bg: #fafaf8;
+  --color-surface: #ffffff;
+  --color-fg: #111111;
+  --color-muted: #6b6b6b;
+  --color-line: #e5e5e5;
+  --color-accent: #2b4c7e;
+  --color-accent-soft: #eef2f8;
+}
+
+.dark {
+  --color-bg: #121314;
+  --color-surface: #1a1b1d;
+  --color-fg: #ececec;
+  --color-muted: #a3a3a3;
+  --color-line: #2c2d30;
+  --color-accent: #8fb0e0;
+  --color-accent-soft: #1d2633;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.14em] text-muted;
+  }
+  .h-section {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors bg-accent text-white hover:opacity-90 dark:text-[#121314];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors border border-line text-fg hover:border-fg;
+  }
+  .link {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+  .tag {
+    @apply inline-block rounded-full border border-line px-2.5 py-0.5 text-xs text-muted;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)];
+  }
+  .prose-body p {
+    @apply mb-4;
+  }
+  .prose-body h2 {
+    @apply mt-10 mb-3 text-xl font-semibold;
+  }
+  .prose-body h3 {
+    @apply mt-8 mb-2 text-lg font-semibold;
+  }
+  .prose-body ul {
+    @apply mb-4 list-disc pl-6;
+  }
+  .prose-body ol {
+    @apply mb-4 list-decimal pl-6;
+  }
+  .prose-body a {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+  .prose-body code {
+    @apply rounded bg-line/60 px-1 py-0.5 text-[0.9em];
+  }
+  .prose-body pre {
+    @apply mb-4 overflow-x-auto rounded-md border border-line p-4 text-sm;
+  }
+  .prose-body blockquote {
+    @apply mb-4 border-l-2 border-line pl-4 text-muted;
+  }
+}
+
+/* Subtle fade-in on scroll. Only when JS runs and the user hasn't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

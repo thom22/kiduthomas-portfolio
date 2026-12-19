@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, categoryId, type Project } from '../../lib/data';
+import { projectImage, isPhoto, sizesFor } from '../../lib/images';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const cover = projectImage(project.cover);
+const gallery = [project.cover, ...project.gallery]
+  .filter(Boolean)
+  .map((name) => ({ name: name as string, img: projectImage(name) }))
+  .filter((g) => g.img);
+
+// "More projects": others that share a category, falling back to featured ones.
+const related = projects
+  .filter((p) => p.slug !== project.slug)
+  .map((p) => ({ p, score: p.categories.filter((c) => project.categories.includes(c)).length }))
+  .sort((a, b) => b.score - a.score || (a.p.featured ?? 99) - (b.p.featured ?? 99))
+  .slice(0, 3)
+  .map((x) => x.p);
+
+const index = projects.findIndex((p) => p.slug === project.slug);
+const prev = projects[index - 1];
+const next = projects[index + 1];
+---
+
+<Base title={project.title} description={project.summary} image={cover} type="article">
+  <article class="container-page pt-10 md:pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <a href="/works" class="hover:text-fg">← All works</a>
+    </nav>
+
+    <header class="mt-6 max-w-4xl">
+      <p class="eyebrow">{project.org} · {project.period}</p>
+      <h1 class="mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{project.title}</h1>
+      <p class="mt-4 text-lg text-muted">{project.summary}</p>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {
+          project.categories.map((c) => (
+            <li>
+              <a href={`/works?filter=${categoryId(c)}`} class="tag hover:border-accent hover:text-accent">
+                {c}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {
+          project.links.map((l, i) => (
+            <a href={l.url} class={i === 0 ? 'btn-primary' : 'btn-secondary'} target="_blank" rel="noopener noreferrer">
+              {l.label} <span aria-hidden="true">↗</span>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          ))
+        }
+        {
+          project.confidential && (
+            <span class="btn border border-dashed border-line text-muted">Proprietary: code not public</span>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      cover && (
+        <a
+          href={cover.src}
+          target="_blank"
+          rel="noopener"
+          title="Open full-size image"
+          class:list={['mt-10 block overflow-hidden rounded-lg border border-line', isPhoto(project.cover) ? '' : 'bg-white p-4 sm:p-8']}
+        >
+          <Image
+            src={cover}
+            alt={project.coverAlt ?? `${project.title}: architecture diagram`}
+            widths={sizesFor(cover.width, [800, 1200, 1600, 2000, 2400])}
+            sizes="(min-width: 1152px) 1088px, 100vw"
+            format="webp"
+            quality={isPhoto(project.cover) ? 85 : 100}
+            loading="eager"
+            class="mx-auto h-auto w-full"
+          />
+          <span class="sr-only">(opens the full-size image in a new tab)</span>
+        </a>
+      )
+    }
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_280px]">
+      <div class="max-w-3xl space-y-12 text-[17px] leading-relaxed">
+        <section aria-labelledby="problem">
+          <h2 id="problem" class="text-xl font-semibold">Problem</h2>
+          <p class="mt-3">{project.problem}</p>
+        </section>
+
+        <section aria-labelledby="approach">
+          <h2 id="approach" class="text-xl font-semibold">Approach</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            {project.approach.map((a) => <li>{a}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="results">
+          <h2 id="results" class="text-xl font-semibold">Results</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            {project.results.map((r) => <li>{r}</li>)}
+          </ul>
+          {project.note && <p class="mt-4 text-sm text-muted">{project.note}</p>}
+        </section>
+
+        {
+          gallery.length > 1 && (
+            <section aria-labelledby="gallery">
+              <h2 id="gallery" class="text-xl font-semibold">Gallery</h2>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                {gallery.map((g, i) => (
+                  <a href={g.img!.src} class="block overflow-hidden rounded-md border border-line bg-white" target="_blank" rel="noopener">
+                    <Image
+                      src={g.img!}
+                      alt={`${project.title}: figure ${i + 1}${/-ko\./.test(g.name) ? ' (Korean version)' : ''}`}
+                      widths={sizesFor(g.img!.width, [640, 1000, 1400])}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      format="webp"
+                      quality={100}
+                      loading="lazy"
+                      class="aspect-[16/10] w-full object-contain p-3"
+                    />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="space-y-8 lg:sticky lg:top-24 lg:self-start">
+        <div>
+          <h2 class="eyebrow">Tech stack</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {project.stack.map((s) => <li class="tag">{s}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow">Key result</h2>
+          <p class="mt-3 text-[15px] font-medium">{project.highlight}</p>
+        </div>
+        <div>
+          <h2 class="eyebrow">Tags</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {project.tags.map((t) => <li class="tag">{t}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="mt-16 grid gap-4 border-t border-line pt-8 text-sm sm:grid-cols-2" aria-label="Project navigation">
+      {
+        prev ? (
+          <a href={`/works/${prev.slug}`} class="group">
+            <span class="text-muted">← Previous</span>
+            <span class="mt-1 block font-medium group-hover:text-accent">{prev.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a href={`/works/${next.slug}`} class="group sm:text-right">
+            <span class="text-muted">Next →</span>
+            <span class="mt-1 block font-medium group-hover:text-accent">{next.title}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+
+  <section class="container-page mt-20">
+    <h2 class="h-section">More projects</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+</Base>
