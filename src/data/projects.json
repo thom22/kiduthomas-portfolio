@@ -130,13 +130,14 @@
     "confidential": true,
     "problem": "Plunger strength was only known after a tire was manufactured and physically tested. A design that missed the required standard went back for redesign and another production run, costing testing time and manufacturing capacity. And some tires that passed the test still showed performance issues once they reached the market.",
     "approach": [
-      "Engineered the data pipeline over 1M+ test records from the company database, cutting 300+ design features to 52 with explainable feature selection.",
+      "Engineered the data pipeline over 1M+ test records from the database, cutting 300+ design features to 52 with explainable feature selection.",
       "Designed and developed a deep ensemble of 6 neural networks with a Gaussian negative log-likelihood loss, so every prediction comes with a mean and a standard deviation. The approach follows Lakshminarayanan et al., \"Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles\" (NeurIPS 2017).",
       "Applied explainable AI to show which design parameters drive each prediction, so engineers can act on it.",
       "Architected and deployed the tool on Azure, including the UI, CI/CD and MLOps monitoring and retraining, and walked non-ML stakeholders through what the model can and can't tell them."
     ],
     "stack": [
       "SQL",
+      "Oracle DB",
       "Python",
       "NumPy",
       "Pandas",
@@ -529,12 +530,13 @@
     "confidential": true,
     "problem": "The bead unseating (BUS) load test could only run on a manufactured tire. A design that failed went back for redesign and another production run, slowing design decisions and tying up manufacturing.",
     "approach": [
-      "Built the data pipeline over ~700K test records with 300 features from the company database using SQL.",
+      "Built the data pipeline over ~700K test records with 300 features from the database using SQL.",
       "Developed an ensemble tree classifier that predicts pass/fail outcomes.",
       "Integrated it into the internal prediction tools used by R&D engineers."
     ],
     "stack": [
       "SQL",
+      "Oracle DB",
       "Python",
       "Pandas",
       "Ensemble tree classifier"
@@ -568,12 +570,13 @@
     "confidential": true,
     "problem": "Pinch cut endurance was only measured in durability tests on manufactured tires. A weak design meant redesign and another production run, after a lot of design effort had already been spent.",
     "approach": [
-      "Built the data pipeline over ~700K test records from the company database using SQL.",
+      "Built the data pipeline over ~700K test records from the database using SQL.",
       "Cut ~100 features to 54 with explainable AI (XAI) feature selection.",
       "Designed a lightweight neural network that predicts endurance performance and failure status."
     ],
     "stack": [
       "SQL",
+      "Oracle DB",
       "Python",
       "Neural networks",
       "Explainable AI (XAI)"
