@@ -55,7 +55,7 @@ const accepted = publications.filter((p) => p.status === 'Accepted').length;
   <section class="container-page mt-24" aria-labelledby="education">
     <p class="eyebrow">Education</p>
     <h2 id="education" class="h-section mt-2">Education</h2>
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
+    <div class:list={["mt-8 grid gap-6", profile.education.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"]}>
       {
         profile.education.map((e) => (
           <article class="reveal rounded-lg border border-line bg-surface p-6">
