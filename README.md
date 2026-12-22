@@ -80,13 +80,14 @@ Put the PDF at `public/resume.pdf`, then set `"resumeUrl": "/resume.pdf"` in `sr
 
 ## Deploys
 
-The site deploys on [Vercel](https://vercel.com) from the GitHub repo:
+The site is hosted on **GitHub Pages**, built by GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)):
 
-- **Push to `main` = live.** Each push to `main` triggers a production build and goes live on kiduthomas.com in about a minute.
-- Pushes to other branches and pull requests get their own preview URL.
-- `vercel.json` holds permanent (301) redirects from the old WordPress URLs (`/about-me`, `/blog-2`, `/category/...`, `/?p=...`, `/feed`, etc.) to the new pages.
+- **Push to `main` = live.** Each push to `main` builds the site and publishes it to kiduthomas.com in a couple of minutes. Watch progress in the repo's **Actions** tab.
+- If a build fails, the live site stays on the last good version.
+- `public/CNAME` tells GitHub Pages the custom domain. Don't delete it.
+- Old WordPress page URLs (`/about-me`, `/blog-2`, ...) forward to the new pages via `redirects` in `astro.config.mjs`.
 
-Because Medium posts are fetched at build time, a new Medium post appears after the next deploy. To pick one up without pushing code, click **Redeploy** in the Vercel dashboard. You can also add a Vercel Deploy Hook and call it on a schedule.
+Medium posts are fetched at build time. The workflow also rebuilds every Monday, so new posts appear within a week. To pick one up right away, open **Actions → Deploy to GitHub Pages → Run workflow**.
 
 ## Project structure
 
@@ -100,5 +101,5 @@ src/
   lib/          data helpers, image lookup, Medium RSS loader
   pages/        /, /about, /works, /works/[slug], /blogs, /blogs/[slug], 404
 public/         favicon, robots.txt, files served as-is
-vercel.json     redirects from the old WordPress site
+.github/workflows/deploy.yml   build + publish to GitHub Pages
 ```

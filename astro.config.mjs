@@ -8,8 +8,8 @@ export default defineConfig({
   site: 'https://kiduthomas.com',
   trailingSlash: 'ignore',
 
-  // Old WordPress page URLs -> new pages. (vercel.json also sends real 301s for these,
-  // plus query-string and wildcard paths that Astro redirects can't express.)
+  // Old WordPress page URLs -> new pages (GitHub Pages has no server redirects,
+  // so Astro writes small pages that forward visitors).
   redirects: {
     '/about-me': '/about',
     '/blog-2': '/blogs',
