@@ -19,6 +19,7 @@
     "cover": "clinical-message-triage.png",
     "gallery": [],
     "featured": 1,
+    "more": false,
     "confidential": false,
     "problem": "Patient portal inboxes are overloaded, and urgent messages can wait behind routine ones. LLMs could help triage them, but a hospital can't test a model on live patient traffic. Teams need a safe way to see how a model would behave before it's trusted.",
     "approach": [
@@ -76,6 +77,7 @@
     "cover": "brain-tumor.png",
     "gallery": [],
     "featured": 2,
+    "more": false,
     "confidential": false,
     "problem": "Reading MRI scans for tumors is slow and depends on the reader. Real-world MRI also varies a lot between machines and acquisition settings, which makes models brittle.",
     "approach": [
@@ -124,6 +126,7 @@
       "plunger-ko.png"
     ],
     "featured": 3,
+    "more": false,
     "confidential": true,
     "problem": "Plunger (strength) testing happens late and costs time and money. Designers needed a way to know early whether a design would pass.",
     "approach": [
@@ -166,6 +169,7 @@
     "cover": "driver-activity.png",
     "gallery": [],
     "featured": 4,
+    "more": false,
     "confidential": false,
     "problem": "Most driver-monitoring systems only work in daylight with RGB cameras. A useful ADAS feature has to recognize distraction at night too, in real time, on low-cost hardware inside the car.",
     "approach": [
@@ -215,6 +219,7 @@
     "cover": "colorectal.png",
     "gallery": [],
     "featured": 5,
+    "more": false,
     "confidential": false,
     "problem": "Immunotherapy works very well for some colorectal cancer patients and not at all for others, and treatment carries real toxicity. Clinicians need help spotting who is likely to benefit.",
     "approach": [
@@ -263,6 +268,7 @@
     "cover": "complication-status.png",
     "gallery": [],
     "featured": 6,
+    "more": false,
     "confidential": false,
     "problem": "Hospitals face quality penalties and reimbursement losses when Potentially Preventable Complications (PPCs) are documented incorrectly, yet clinical teams spend time reviewing cases that will never change status.",
     "approach": [
@@ -308,6 +314,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": false,
     "confidential": false,
     "problem": "Public health policy lives in thousands of HTML pages, PDFs and scanned documents that vary by state. Researchers can't analyze it until it's turned into consistent, structured data.",
     "approach": [
@@ -354,6 +361,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": false,
     "problem": "Who owns which hospice and home health agency is spread across cost reports and ownership records that don't share clean IDs, making market-concentration analysis hard.",
     "approach": [
@@ -395,6 +403,7 @@
     "coverAlt": "Thomas presenting the LLM analytics assistant to colleagues at Hankook Tire",
     "gallery": [],
     "featured": null,
+    "more": false,
     "confidential": true,
     "problem": "Predictive models were only useful to people who could code. Non-ML stakeholders needed answers from the models without filing a request and waiting.",
     "approach": [
@@ -436,6 +445,7 @@
       "carcass-ko.png"
     ],
     "featured": null,
+    "more": false,
     "confidential": true,
     "problem": "Engineers measured the carcass line and bead shape in tire cross-section images by hand, which was slow and inconsistent between people.",
     "approach": [
@@ -471,6 +481,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": true,
     "problem": "Puncture durability was confirmed through long, costly endurance tests, and weaknesses sometimes only showed up as market returns.",
     "approach": [
@@ -507,6 +518,7 @@
       "bus-ko.png"
     ],
     "featured": null,
+    "more": false,
     "confidential": true,
     "problem": "Every design candidate had to go through a physical BUS load test, which slowed design decisions.",
     "approach": [
@@ -542,6 +554,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": true,
     "problem": "Pinch cut failures are found late in durability testing, after a lot of design effort has already been spent.",
     "approach": [
@@ -575,6 +588,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": true,
     "problem": "Stiffness drives ride and handling, but measuring it for every design option is slow.",
     "approach": [
@@ -608,6 +622,7 @@
     "cover": "weld.png",
     "gallery": [],
     "featured": null,
+    "more": false,
     "confidential": false,
     "problem": "Manual weld inspection is slow and subjective, which leads to inconsistent quality decisions.",
     "approach": [
@@ -652,6 +667,7 @@
     "cover": "gan-cnn-driver.png",
     "gallery": [],
     "featured": null,
+    "more": false,
     "confidential": false,
     "problem": "Real distracted-driving data is sparse and imbalanced, and most systems only work in daylight.",
     "approach": [
@@ -694,6 +710,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": false,
     "confidential": false,
     "problem": "Distributed systems produce huge volumes of logs, and operators need to spot failures early without reading them by hand.",
     "approach": [
@@ -742,6 +759,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": false,
     "problem": "Relapse after substance use treatment is common, and identifying high-risk people early could focus follow-up care where it matters most.",
     "approach": [
@@ -787,6 +805,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": false,
     "problem": "Checking translation quality normally needs a human reference translation, which usually doesn't exist in production.",
     "approach": [
@@ -829,6 +848,7 @@
     "cover": null,
     "gallery": [],
     "featured": null,
+    "more": true,
     "confidential": false,
     "problem": "AGENTS.md files are supposed to help coding agents work in a repo, but there's little evidence on what a good one contains or whether it helps.",
     "approach": [

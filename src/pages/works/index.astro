@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projects, categories, categoryId } from '../../lib/data';
 
+const main = projects.filter((p) => !p.more);
+const more = projects.filter((p) => p.more);
 const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) => p.categories.includes(c)).length]));
 ---
 
@@ -28,8 +30,37 @@ const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) 
     <p class="sr-only" aria-live="polite" id="filter-status"></p>
 
     <div id="project-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
+      {main.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
     </div>
+    <p id="grid-empty" class="mt-8 text-sm text-muted" hidden>No featured projects in this category. See the list below.</p>
+
+    {
+      more.length > 0 && (
+        <section id="more-projects" class="mt-16" aria-labelledby="more-heading">
+          <h2 id="more-heading" class="text-lg font-semibold tracking-tight">More projects</h2>
+          <p class="mt-1 text-sm text-muted">Smaller studies, course projects and side projects.</p>
+          <ul class="mt-5 border-t border-line">
+            {more.map((p) => (
+              <li class="more-row border-b border-line" data-categories={p.categories.map(categoryId).join(' ')}>
+                <a
+                  href={`/works/${p.slug}`}
+                  class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                >
+                  <span>
+                    <span class="font-medium group-hover:text-accent">{p.title}</span>
+                    <span class="mt-0.5 block text-sm text-muted">
+                      {p.org}
+                      {p.highlight && <> · {p.highlight}</>}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-sm text-accent" aria-hidden="true">View →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </section>
 </Base>
 
@@ -64,19 +95,34 @@ const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const cards = document.querySelectorAll<HTMLElement>('#project-grid > article');
+  const rows = document.querySelectorAll<HTMLElement>('.more-row');
+  const moreSection = document.getElementById('more-projects');
+  const gridEmpty = document.getElementById('grid-empty');
+  const matches = (el: HTMLElement, filter: string) =>
+    filter === 'all' || (el.dataset.categories ?? '').split(' ').includes(filter);
   const status = document.getElementById('filter-status');
 
   function apply(filter: string) {
     let shown = 0;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    let shownCards = 0;
     cards.forEach((card) => {
-      const match = filter === 'all' || (card.dataset.categories ?? '').split(' ').includes(filter);
+      const match = matches(card, filter);
       card.hidden = !match;
       if (match) {
-        shown++;
+        shownCards++;
         card.classList.add('is-visible');
       }
     });
+    let shownRows = 0;
+    rows.forEach((row) => {
+      const match = matches(row, filter);
+      row.hidden = !match;
+      if (match) shownRows++;
+    });
+    if (moreSection) moreSection.hidden = shownRows === 0;
+    if (gridEmpty) gridEmpty.hidden = shownCards > 0;
+    shown = shownCards + shownRows;
     if (status) status.textContent = `${shown} projects shown.`;
   }
 

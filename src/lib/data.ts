@@ -19,6 +19,8 @@ export type Project = {
   coverAlt?: string;
   gallery: string[];
   featured: number | null;
+  /** true = listed in the compact "More projects" list on /works instead of the main grid. */
+  more: boolean;
   confidential: boolean;
   problem: string;
   approach: string[];
