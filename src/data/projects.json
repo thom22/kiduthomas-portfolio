@@ -26,7 +26,7 @@
       "Built LLM-based models that classify each message by urgency, sender type and category.",
       "Designed a secure replay and evaluation interface that runs models over historical, de-identified messages so clinicians can review outputs side by side.",
       "Measured precision and recall, calibrated thresholds and analyzed failure modes for a safety-critical setting.",
-      "Worked with clinicians to interpret model behavior and refine prompts and features. Developed with Johns Hopkins Bayview and a faculty member from the Johns Hopkins School of Nursing, using IRB-approved data."
+      "Partnered with clinicians to interpret model behavior and refine prompts and features. Developed with Johns Hopkins Bayview and a faculty member from the Johns Hopkins School of Nursing, using IRB-approved data."
     ],
     "stack": [
       "Python",
@@ -128,15 +128,14 @@
     "featured": 3,
     "more": false,
     "confidential": true,
-    "problem": "Plunger strength was only known after a tire was manufactured and physically tested. A design that fell short of regulatory standards such as FMVSS (requirements vary by country) went back for redesign and another production run, costing testing time and manufacturing capacity. And some tires that passed the test still showed performance issues once they reached the market.",
+    "problem": "Plunger strength was only known after a tire was manufactured and physically tested. A design that missed the required standard went back for redesign and another production run, costing testing time and manufacturing capacity. And some tires that passed the test still showed performance issues once they reached the market.",
     "approach": [
-      "Pulled 1M+ test records collected over 10 years from Oracle DB with SQL, then cleaned and engineered features, cutting 300+ design features to 52 with explainable feature selection.",
-      "Trained a deep ensemble of 6 neural networks with a Gaussian negative log-likelihood loss, so every prediction comes with a mean and a standard deviation. The approach follows Lakshminarayanan et al., \"Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles\" (NeurIPS 2017).",
-      "Used SHAP to show which design parameters drive each prediction, so engineers can act on it.",
-      "Designed the UI and deployed it on Azure with CI/CD, MLOps monitoring and retraining, and walked non-ML stakeholders through what the model can and can't tell them."
+      "Engineered the data pipeline over 1M+ test records from the company database, cutting 300+ design features to 52 with explainable feature selection.",
+      "Designed and developed a deep ensemble of 6 neural networks with a Gaussian negative log-likelihood loss, so every prediction comes with a mean and a standard deviation. The approach follows Lakshminarayanan et al., \"Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles\" (NeurIPS 2017).",
+      "Applied explainable AI to show which design parameters drive each prediction, so engineers can act on it.",
+      "Architected and deployed the tool on Azure, including the UI, CI/CD and MLOps monitoring and retraining, and walked non-ML stakeholders through what the model can and can't tell them."
     ],
     "stack": [
-      "Oracle DB",
       "SQL",
       "Python",
       "NumPy",
@@ -145,7 +144,7 @@
       "scikit-learn",
       "PyTorch",
       "TensorFlow",
-      "SHAP",
+      "Explainable AI (XAI)",
       "Azure",
       "CI/CD",
       "MLOps"
@@ -182,7 +181,7 @@
     "problem": "Most driver-monitoring systems only work in daylight with RGB cameras. A useful ADAS feature has to recognize distraction at night too, in real time, on low-cost hardware inside the car.",
     "approach": [
       "Designed a hybrid deep learning model that combines image recognition with motion-pattern analysis (spatio-temporal features).",
-      "Used RGB video by day and thermal IR video at night to recognize 9 driver behaviors.",
+      "Combined RGB video by day and thermal IR video at night to recognize 9 driver behaviors.",
       "Tuned for low latency and deployed on NVIDIA Jetson Xavier. Part of a government-funded national research project, tested in real vehicle cabins."
     ],
     "stack": [
@@ -232,7 +231,7 @@
     "problem": "Immunotherapy works very well for some colorectal cancer patients and not at all for others, and treatment carries real toxicity. Clinicians need help spotting who is likely to benefit.",
     "approach": [
       "Integrated genomic mutations, tumor mutational burden, MSI status and immune signatures into one feature set.",
-      "Trained and compared ensemble ML models to predict immunotherapy outcomes.",
+      "Developed and benchmarked ensemble ML models to predict immunotherapy outcomes.",
       "Deployed the best model as an interactive, real-time web application for clinicians."
     ],
     "stack": [
@@ -374,7 +373,7 @@
     "problem": "Who owns which hospice and home health agency is spread across cost reports and ownership records that don't share clean IDs, making market-concentration analysis hard.",
     "approach": [
       "Linked Medicare cost reports and CMS ownership data with fuzzy similarity scoring and a clustering algorithm.",
-      "Used articulation-point detection to flag fragile links in the ownership graph.",
+      "Applied articulation-point detection to flag fragile links in the ownership graph.",
       "Imputed temporal gaps and validated results against benchmarks."
     ],
     "stack": [
@@ -528,14 +527,13 @@
     "featured": null,
     "more": false,
     "confidential": true,
-    "problem": "The bead unseating (BUS) load test, part of regulatory standards such as FMVSS, could only run on a manufactured tire. A design that failed went back for redesign and another production run, slowing design decisions and tying up manufacturing.",
+    "problem": "The bead unseating (BUS) load test could only run on a manufactured tire. A design that failed went back for redesign and another production run, slowing design decisions and tying up manufacturing.",
     "approach": [
-      "Extracted ~700K test records with 300 features from Oracle DB using SQL, then cleaned and engineered features.",
-      "Trained an ensemble tree classifier to predict pass/fail outcomes.",
+      "Built the data pipeline over ~700K test records with 300 features from the company database using SQL.",
+      "Developed an ensemble tree classifier that predicts pass/fail outcomes.",
       "Integrated it into the internal prediction tools used by R&D engineers."
     ],
     "stack": [
-      "Oracle DB",
       "SQL",
       "Python",
       "Pandas",
@@ -570,12 +568,11 @@
     "confidential": true,
     "problem": "Pinch cut endurance was only measured in durability tests on manufactured tires. A weak design meant redesign and another production run, after a lot of design effort had already been spent.",
     "approach": [
-      "Extracted ~700K test records from Oracle DB using SQL.",
-      "Reduced ~100 features to 54 using explainable AI (XAI) feature selection.",
-      "Built a lightweight neural network that predicts endurance performance and failure status."
+      "Built the data pipeline over ~700K test records from the company database using SQL.",
+      "Cut ~100 features to 54 with explainable AI (XAI) feature selection.",
+      "Designed a lightweight neural network that predicts endurance performance and failure status."
     ],
     "stack": [
-      "Oracle DB",
       "SQL",
       "Python",
       "Neural networks",
@@ -643,7 +640,7 @@
     "problem": "Manual weld inspection is slow and subjective, which leads to inconsistent quality decisions.",
     "approach": [
       "Customized YOLOv12: a CSPDarknet backbone with dual attention (SAM + CAM), a bidirectional PAN neck for multi-scale fusion, and a decoupled detection head.",
-      "Trained on a curated dataset of 2,151 labeled weld images under varied lighting and surface conditions.",
+      "Built the model on a curated dataset of 2,151 labeled weld images under varied lighting and surface conditions.",
       "Built the full workflow from data preparation to evaluation, producing inspection-ready outputs."
     ],
     "stack": [
@@ -688,7 +685,7 @@
     "problem": "Real distracted-driving data is sparse and imbalanced, and most systems only work in daylight.",
     "approach": [
       "Collected a naturalistic dataset in a real vehicle using RGB and thermal IR cameras.",
-      "Trained a GAN to generate synthetic distracted-driver images and added them to the training set.",
+      "Developed a GAN to generate synthetic distracted-driver images and added them to the training set.",
       "Classified driver state with a CNN (MobileNetV2) and tested it on real-time data."
     ],
     "stack": [
@@ -779,9 +776,9 @@
     "confidential": false,
     "problem": "Relapse after substance use treatment is common, and identifying high-risk people early could focus follow-up care where it matters most.",
     "approach": [
-      "Used the National Survey on Drug Use and Health (NSDUH) 2022–2023: 100K+ respondents and ~2,400 variables per year.",
+      "Analyzed the National Survey on Drug Use and Health (NSDUH) 2022–2023: 100K+ respondents and ~2,400 variables per year.",
       "Cleaned and reduced features (missingness, low variance, Isolation Forest outliers, correlation filtering) to 53 features, with care to avoid data leakage.",
-      "Trained neural network, random forest, extra trees, gradient boosting and XGBoost models, then combined the top five in a soft-voting ensemble.",
+      "Developed neural network, random forest, extra trees, gradient boosting and XGBoost models, then combined the top five in a soft-voting ensemble.",
       "Explained predictions with SHAP."
     ],
     "stack": [
