@@ -1,4 +1,5 @@
 ---
+import { url, pagePath } from '../lib/url';
 import { profile } from '../lib/data';
 
 const tabs = [
@@ -8,13 +9,13 @@ const tabs = [
   { label: 'Blogs', href: '/blogs' },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = pagePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
   <nav class="container-page flex h-16 items-center justify-between" aria-label="Main">
-    <a href="/" class="text-[15px] font-semibold tracking-tight">{profile.name}</a>
+    <a href={url('/')} class="text-[15px] font-semibold tracking-tight">{profile.name}</a>
 
     <div class="flex items-center gap-1">
       <ul class="hidden items-center gap-1 md:flex">
@@ -22,7 +23,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
           tabs.map((t) => (
             <li>
               <a
-                href={t.href}
+                href={url(t.href)}
                 aria-current={isActive(t.href) ? 'page' : undefined}
                 class:list={[
                   'relative rounded-md px-3 py-2 text-sm transition-colors',
@@ -75,7 +76,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
         tabs.map((t) => (
           <li>
             <a
-              href={t.href}
+              href={url(t.href)}
               aria-current={isActive(t.href) ? 'page' : undefined}
               class:list={[
                 'block border-l-2 px-3 py-3 text-base',

@@ -28,6 +28,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Temporary: serve from thom22.github.io/kiduthomas-portfolio until kiduthomas.com points here.
+          # Delete these two lines once the custom domain is connected.
+          SITE_URL: https://thom22.github.io
+          BASE_PATH: /kiduthomas-portfolio
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

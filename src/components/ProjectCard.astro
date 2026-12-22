@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import type { Project } from '../lib/data';
 import { categoryId } from '../lib/data';
 import ProjectCover from './ProjectCover.astro';
@@ -8,7 +9,7 @@ interface Props {
   eager?: boolean;
 }
 const { project, eager = false } = Astro.props;
-const href = `/works/${project.slug}`;
+const href = url(`/works/${project.slug}`);
 ---
 
 <article

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
@@ -36,7 +37,7 @@ const accepted = publications.filter((p) => p.status === 'Accepted').length;
       <div class="mt-8 flex flex-wrap gap-3">
         {
           profile.resumeUrl ? (
-            <a href={profile.resumeUrl} class="btn-primary" download>
+            <a href={url(profile.resumeUrl)} class="btn-primary" download>
               Download Resume (PDF)
             </a>
           ) : (
@@ -145,7 +146,7 @@ const accepted = publications.filter((p) => p.status === 'Accepted').length;
             projects.map((p) => (
               <li class="map-item transition-opacity" data-kind="proj" data-id={p.slug}>
                 <a
-                  href={`/works/${p.slug}`}
+                  href={url(`/works/${p.slug}`)}
                   class="block h-full rounded-md border border-line bg-surface px-4 py-3 text-sm hover:border-accent"
                 >
                   {p.title}

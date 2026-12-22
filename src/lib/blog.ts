@@ -1,3 +1,4 @@
+import { url } from './url';
 import { getCollection } from 'astro:content';
 import { getMediumPosts } from './medium';
 
@@ -23,7 +24,7 @@ export async function getAllPosts(): Promise<BlogItem[]> {
     ...medium.map((p) => ({ ...p, source: 'medium' as const })),
     ...local.map((p) => ({
       title: p.data.title,
-      url: `/blogs/${p.id}`,
+      url: url(`/blogs/${p.id}`),
       date: p.data.date,
       excerpt: p.data.description,
       tags: p.data.tags,
