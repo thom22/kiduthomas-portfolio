@@ -110,13 +110,13 @@
     "title": "AI Enabled Tire Plunger Performance Prediction System for Early-Stage Design Validation",
     "org": "Hankook Tire",
     "period": "2022 – 2025",
-    "summary": "A real-time prediction tool that lets tire designers check plunger performance at the design stage, before a physical test.",
-    "highlight": "96%+ accuracy · became a key internal tool",
+    "summary": "An uncertainty-aware deep ensemble that predicts a tire's plunger (strength) test result at the design stage, so engineers catch failing designs before a tire is built.",
+    "highlight": "96%+ accuracy · internal tool for 200+ R&D engineers",
     "categories": [
       "Industry ML"
     ],
     "tags": [
-      "Ensemble NN",
+      "Deep ensembles",
       "Uncertainty",
       "XAI",
       "Production"
@@ -128,24 +128,32 @@
     "featured": 3,
     "more": false,
     "confidential": true,
-    "problem": "Plunger (strength) testing happens late and costs time and money. Designers needed a way to know early whether a design would pass.",
+    "problem": "Plunger strength was only known after a tire was manufactured and physically tested. A design that fell short of regulatory standards such as FMVSS (requirements vary by country) went back for redesign and another production run, costing testing time and manufacturing capacity. And some tires that passed the test still showed performance issues once they reached the market.",
     "approach": [
-      "Trained an ensemble neural network that outputs both a mean prediction and a standard deviation, so designers can see the model's uncertainty.",
-      "Used 1M+ samples and reduced 300+ design features to 52 with explainable feature selection.",
-      "Deployed it as a real-time tool, with monitoring and retraining through CI/CD."
+      "Pulled 1M+ test records collected over 10 years from Oracle DB with SQL, then cleaned and engineered features, cutting 300+ design features to 52 with explainable feature selection.",
+      "Trained a deep ensemble of 6 neural networks with a Gaussian negative log-likelihood loss, so every prediction comes with a mean and a standard deviation. The approach follows Lakshminarayanan et al., \"Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles\" (NeurIPS 2017).",
+      "Used SHAP to show which design parameters drive each prediction, so engineers can act on it.",
+      "Designed the UI and deployed it on Azure with CI/CD, MLOps monitoring and retraining, and walked non-ML stakeholders through what the model can and can't tell them."
     ],
     "stack": [
+      "Oracle DB",
+      "SQL",
       "Python",
-      "Ensemble neural networks",
-      "Explainable feature selection",
-      "FastAPI",
-      "Docker",
-      "CI/CD"
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow",
+      "SHAP",
+      "Azure",
+      "CI/CD",
+      "MLOps"
     ],
     "results": [
-      "96%+ accuracy.",
-      "Let designers check performance early, reducing testing and design iteration time.",
-      "Became a key internal tool for R&D engineers."
+      "96%+ accuracy, with an uncertainty estimate on every prediction.",
+      "Became an internal tool used by 200+ R&D engineers.",
+      "Fewer physical tests and redesign loops, faster design iterations, and manufacturing capacity freed from re-builds."
     ],
     "links": []
   },
@@ -503,7 +511,7 @@
     "title": "Bead Unseating (BUS) Load Test Outcome Prediction for Manufacturing Decision Support",
     "org": "Hankook Tire",
     "period": "2022 – 2025",
-    "summary": "An ensemble tree classifier that predicts pass/fail on the bead unseating load test before the physical test is run.",
+    "summary": "An ensemble tree classifier that predicts whether a design will pass the bead unseating (BUS) load test before a tire is built.",
     "highlight": "~700K samples · fewer physical tests",
     "categories": [
       "Industry ML"
@@ -520,17 +528,21 @@
     "featured": null,
     "more": false,
     "confidential": true,
-    "problem": "Every design candidate had to go through a physical BUS load test, which slowed design decisions.",
+    "problem": "The bead unseating (BUS) load test, part of regulatory standards such as FMVSS, could only run on a manufactured tire. A design that failed went back for redesign and another production run, slowing design decisions and tying up manufacturing.",
     "approach": [
-      "Developed an ensemble tree model on ~700K samples and 300 features to predict BUS pass/fail outcomes.",
-      "Integrated the model into the internal prediction tools used by R&D engineers."
+      "Extracted ~700K test records with 300 features from Oracle DB using SQL, then cleaned and engineered features.",
+      "Trained an ensemble tree classifier to predict pass/fail outcomes.",
+      "Integrated it into the internal prediction tools used by R&D engineers."
     ],
     "stack": [
+      "Oracle DB",
+      "SQL",
       "Python",
-      "Ensemble tree classifier",
-      "SQL"
+      "Pandas",
+      "Ensemble tree classifier"
     ],
     "results": [
+      "Flags likely failures at the design stage, before a tire is built.",
       "Reduced reliance on physical testing.",
       "Faster, more confident design decisions."
     ],
@@ -541,7 +553,7 @@
     "title": "Pinch Cut Endurance Performance and Failure Status Prediction for Tire Durability Testing",
     "org": "Hankook Tire",
     "period": "2022 – 2025",
-    "summary": "A lightweight neural network that predicts pinch cut endurance and failure status early in design.",
+    "summary": "A lightweight neural network that predicts pinch cut endurance and failure status at the design stage, before durability testing.",
     "highlight": "~100 → 54 features with XAI",
     "categories": [
       "Industry ML"
@@ -556,18 +568,22 @@
     "featured": null,
     "more": true,
     "confidential": true,
-    "problem": "Pinch cut failures are found late in durability testing, after a lot of design effort has already been spent.",
+    "problem": "Pinch cut endurance was only measured in durability tests on manufactured tires. A weak design meant redesign and another production run, after a lot of design effort had already been spent.",
     "approach": [
-      "Built a lightweight neural network on ~700K samples.",
-      "Reduced ~100 features to 54 using explainable AI (XAI) feature selection."
+      "Extracted ~700K test records from Oracle DB using SQL.",
+      "Reduced ~100 features to 54 using explainable AI (XAI) feature selection.",
+      "Built a lightweight neural network that predicts endurance performance and failure status."
     ],
     "stack": [
+      "Oracle DB",
+      "SQL",
       "Python",
       "Neural networks",
       "Explainable AI (XAI)"
     ],
     "results": [
-      "Early-stage decision support for endurance performance and failure risk."
+      "Flags endurance and failure risk at the design stage, before physical testing.",
+      "Fewer late-stage redesigns."
     ],
     "links": []
   },
