@@ -8,10 +8,9 @@
     "image": "jhu-bloomberg",
     "summary": "Building agentic AI pipelines that turn large policy and regulatory document collections into analysis-ready research datasets.",
     "highlights": [
-      "Architected an agentic pipeline (Python + OCR + LLMs) that ingests HTML, PDFs and scanned text and turns policy documents into structured, analysis-ready data.",
-      "Improved structured extraction quality by ~13% through evaluation slices, error analysis and prompt iteration.",
-      "Co-authored the public Medicaid HCBS 1915(c) Waiver Atlas dataset, used by 700+ users.",
-      "Built graph-based entity resolution unifying 150K+ multi-source records into ownership networks for ~25,000 organizations."
+      "Architected an agentic pipeline (Python, OCR, LLMs) that turns policy documents into structured, analysis-ready data, improving extraction quality by ~13%.",
+      "Co-authored the public Medicaid HCBS Waiver Atlas, a dataset used by 700+ users and published in Health Services Research.",
+      "Built graph-based entity resolution unifying 150K+ records into ownership networks for ~25,000 organizations."
     ],
     "tags": [
       "LLMs",
@@ -30,10 +29,8 @@
     "image": "jh-bayview",
     "summary": "Built LLM systems for clinical message triage and scalable ML for complication-status prediction, with clinician validation built in.",
     "highlights": [
-      "Delivered LLM-based triage models and a UI that classify patient messages by urgency, sender and category, improving message-handling efficiency by 20%+.",
-      "Built a replay and evaluation framework over historical messages to validate behavior safely before EHR integration.",
-      "Engineered a PySpark/Databricks time-series pipeline that ranks complication cases for documentation review, improving predictive performance by ~7%.",
-      "De-identified clinical data with spaCy and other NLP tools, following data-governance and responsible-AI practice."
+      "Delivered LLM triage models and a UI that classify patient messages by urgency, sender and category, improving message-handling efficiency by 20%+.",
+      "Engineered a PySpark/Databricks time-series pipeline that ranks complication cases for documentation review, improving predictive performance by ~7%."
     ],
     "tags": [
       "LLMs",
@@ -53,8 +50,7 @@
     "animationAlt": "Hankook Technodome, the Hankook Tire R&D center",
     "summary": "Built and deployed production ML and computer vision systems that R&D engineers used to predict tire performance, durability and risk.",
     "highlights": [
-      "Led development and deployment of 5+ ML/DL models (ensembles, time-series, deep survival, computer vision), cutting physical testing time by 15–20%.",
-      "Owned end-to-end ML systems on 700K–1M+ samples for 200+ internal R&D users, from SQL data collection to monitoring.",
+      "Led end-to-end development and deployment of 5+ ML/DL models for 200+ R&D users, cutting physical testing time by 15–20%.",
       "Launched an LLM/RAG analytics assistant that cut analysis time by ~9%, winning the 2024 Generative AI Idea Contest.",
       "Shipped serverless AI components with AWS Lambda and Amazon Bedrock, deployed with FastAPI, Docker and CI/CD."
     ],
@@ -78,7 +74,7 @@
     "highlights": [
       "Designed a real-time driver activity recognition system (RGB + thermal IR, day and night) that improved on existing solutions by 6%.",
       "Validated on 35 real drivers and deployed on NVIDIA Jetson Xavier; resulted in a first-author paper in Applied Sciences (MDPI).",
-      "Used GAN-based synthetic data to handle sparse and imbalanced classes (master's thesis)."
+      "Developed GAN-based synthetic data to handle sparse and imbalanced classes (master's thesis)."
     ],
     "tags": [
       "Computer Vision",
