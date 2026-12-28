@@ -319,22 +319,25 @@
       "LLMs",
       "Data pipelines"
     ],
-    "cover": null,
+    "cover": "policy-extraction.png",
     "gallery": [],
     "featured": null,
     "more": false,
     "confidential": false,
     "problem": "Public health policy lives in thousands of HTML pages, PDFs and scanned documents that vary by state. Researchers can't analyze it until it's turned into consistent, structured data.",
     "approach": [
-      "Architected an agentic pipeline (Python + OCR + LLMs) to ingest, parse and transform large regulatory and policy corpora.",
-      "Designed LLM categorization and field-extraction workflows with fuzzy matching and taxonomy mapping.",
-      "Added unit tests, validation checks and reconciliation against source documents; documented schemas and data dictionaries."
+      "Architected an agentic pipeline that routes each document by format: PDFs and scans go through OCR and an LLM API, while HTML and text go through a dedicated parsing and text-extraction pipeline with a deterministic fallback.",
+      "Designed schema-guided, section-by-section LLM extraction covering 150+ variables, with fuzzy matching and taxonomy mapping to reconcile fields.",
+      "Built validation checks and a human review step that corrects exceptions against the source documents.",
+      "Developed golden-set regression tests and error analysis to refine prompts and rules, and documented schemas and data dictionaries."
     ],
     "stack": [
       "Python",
       "OCR",
-      "LLMs",
+      "LLM API",
+      "HTML parsing",
       "SQL",
+      "Regression testing",
       "Jupyter",
       "Git"
     ],
@@ -347,7 +350,8 @@
         "label": "Dataset (DOI)",
         "url": "https://doi.org/10.7281/T1ATSQQ3"
       }
-    ]
+    ],
+    "coverAlt": "Pipeline diagram: policy documents are routed by format. PDFs go through OCR and an LLM API with a schema and prompt; HTML and text go through parsing, text extraction and a deterministic fallback. Both are reconciled, validated and human-reviewed, with golden-set regression testing, to produce structured data."
   },
   {
     "slug": "graph-entity-resolution",
