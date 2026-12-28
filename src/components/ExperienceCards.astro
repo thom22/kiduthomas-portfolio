@@ -7,34 +7,22 @@ interface Props {
   items: Experience[];
 }
 const { items } = Astro.props;
-
-// Back-to-back roles that share a company image (the Johns Hopkins ones) share one card.
-const groups: Experience[][] = [];
-for (const job of items) {
-  const last = groups.at(-1);
-  if (last && job.image && last[0].image === job.image) last.push(job);
-  else groups.push([job]);
-}
 ---
 
 <ul class="space-y-6">
   {
-    groups.map((jobs) => (
+    items.map((job) => (
       <li class="reveal overflow-hidden rounded-lg border border-line bg-surface md:grid md:grid-cols-[300px_minmax(0,1fr)]">
         <CompanyMedia
-          job={jobs[0]}
+          job={job}
           frame="aspect-[11/6] border-b border-line md:absolute md:inset-0 md:aspect-auto md:h-full md:border-r md:border-b-0"
           sizes="(min-width: 768px) 400px, 100vw"
         />
-        <div class:list={['grid content-center gap-6 p-5 md:p-6', jobs[0].imageFull ? 'md:min-h-[212px]' : 'md:min-h-[176px]', jobs.length > 1 && 'lg:grid-cols-2 lg:gap-8']}>
-          {jobs.map((job) => (
-            <div>
-              <p class="text-sm text-muted">{job.period}</p>
-              <h3 class="mt-1 font-semibold">{job.role}</h3>
-              <p class="text-[15px]">{job.org}</p>
-              <p class="mt-2 text-sm text-muted">{job.summary}</p>
-            </div>
-          ))}
+        <div class:list={['content-center p-5 md:p-6', job.imageFull ? 'md:min-h-[212px]' : 'md:min-h-[176px]']}>
+          <p class="text-sm text-muted">{job.period}</p>
+          <h3 class="mt-1 font-semibold">{job.role}</h3>
+          <p class="text-[15px]">{job.org}</p>
+          <p class="mt-2 text-sm text-muted">{job.summary}</p>
         </div>
       </li>
     ))

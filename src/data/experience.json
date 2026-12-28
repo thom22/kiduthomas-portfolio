@@ -1,11 +1,11 @@
 [
   {
     "id": "jhu-bloomberg",
-    "role": "AI Research Assistant",
+    "role": "Research Assistant – Data Science",
     "org": "Johns Hopkins Bloomberg School of Public Health",
     "location": "Baltimore, USA",
     "period": "Sep 2025 – Present",
-    "image": "hopkins",
+    "image": "jhu-bloomberg",
     "summary": "Building agentic AI pipelines that turn large policy and regulatory document collections into analysis-ready research datasets.",
     "highlights": [
       "Architected an agentic pipeline (Python + OCR + LLMs) that ingests HTML, PDFs and scanned text and turns policy documents into structured, analysis-ready data.",
@@ -27,7 +27,7 @@
     "org": "Johns Hopkins Bayview Medical Center",
     "location": "Baltimore, USA",
     "period": "Apr 2025 – Aug 2025",
-    "image": "hopkins",
+    "image": "jh-bayview",
     "summary": "Built LLM systems for clinical message triage and scalable ML for complication-status prediction, with clinician validation built in.",
     "highlights": [
       "Delivered LLM-based triage models and a UI that classify patient messages by urgency, sender and category, improving message-handling efficiency by 20%+.",

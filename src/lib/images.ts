@@ -9,7 +9,7 @@ function find(map: Record<string, { default: ImageMetadata }>, dir: string, name
   if (!name) return undefined;
   const exact = map[`/src/assets/${dir}/${name}`];
   if (exact) return exact.default;
-  // Allow names without an extension (e.g. "hopkins").
+  // Allow names without an extension (e.g. "cai-lab").
   const match = Object.entries(map).find(([path]) => path.split('/').pop()?.replace(/\.[^.]+$/, '') === name);
   return match?.[1].default;
 }
