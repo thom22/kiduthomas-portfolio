@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Experience } from '../lib/data';
-import { experienceImage } from '../lib/images';
+import { experienceImage, sizesFor } from '../lib/images';
 
 interface Props {
   items: Experience[];
@@ -9,16 +9,23 @@ interface Props {
   variant?: 'short' | 'full';
 }
 const { items, variant = 'short' } = Astro.props;
+
+// Every company image sits in the same frame, so they line up down the page.
+const frame = 'aspect-[11/6] w-full rounded-md border border-line bg-white';
+const sizes = '(min-width: 1024px) 400px, (min-width: 768px) 320px, 100vw';
+const position = { top: 'object-top', bottom: 'object-bottom' };
 ---
 
 <ol class="relative border-l border-line">
   {
     items.map((job) => {
       const img = variant === 'full' ? experienceImage(job.image) : undefined;
+      const anim = variant === 'full' ? experienceImage(job.animation) : undefined;
+      const still = anim && experienceImage(`${job.animation}-still`);
       return (
         <li class="reveal relative pb-10 pl-6 last:pb-0" data-exp={job.id}>
           <span class="absolute top-2 -left-[5px] h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent" aria-hidden="true" />
-          <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+          <div class:list={['grid gap-6', (img || anim) && 'md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10']}>
             <div class="max-w-2xl">
               <p class="text-sm text-muted">{job.period} · {job.location}</p>
               <h3 class="mt-1 text-lg font-semibold">{job.role}</h3>
@@ -39,17 +46,45 @@ const { items, variant = 'short' } = Astro.props;
                 </>
               )}
             </div>
-            {img && (
-              <Image
-                src={img}
-                alt={`${job.org}`}
-                widths={[360, 720].filter((w) => w <= img.width)}
-                sizes="260px"
-                format="webp"
-                quality={90}
-                loading="lazy"
-                class="w-full max-w-[260px] shrink-0 rounded-md border border-line bg-white object-contain md:w-[220px]"
-              />
+            {(img || anim) && (
+              <div class="space-y-4 md:mt-1">
+                {anim && still && (
+                  <div class="relative" data-anim={anim.src}>
+                    <Image
+                      src={still}
+                      alt={job.animationAlt ?? job.org}
+                      widths={sizesFor(still.width, [480, 800])}
+                      sizes={sizes}
+                      quality={85}
+                      loading="lazy"
+                      class:list={[frame, 'object-cover']}
+                    />
+                    <button
+                      type="button"
+                      hidden
+                      class="absolute right-2 bottom-2 rounded bg-black/70 px-2.5 py-1 text-xs font-medium text-white hover:bg-black"
+                    >
+                      Play
+                    </button>
+                  </div>
+                )}
+                {img && (
+                  <Image
+                    src={img}
+                    alt={job.imageAlt ?? job.org}
+                    widths={sizesFor(img.width, [480, 800, 1200])}
+                    sizes={sizes}
+                    format="webp"
+                    quality={90}
+                    loading="lazy"
+                    class:list={[
+                      frame,
+                      'object-cover',
+                      job.imagePosition && position[job.imagePosition],
+                    ]}
+                  />
+                )}
+              </div>
             )}
           </div>
         </li>
@@ -57,3 +92,35 @@ const { items, variant = 'short' } = Astro.props;
     })
   }
 </ol>
+
+<script>
+  // Show the still first; load the animation only when it scrolls into view.
+  // It never autoplays for visitors who prefer reduced motion, and can always be paused.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-anim]').forEach((box) => {
+    const img = box.querySelector('img')!;
+    const btn = box.querySelector('button')!;
+    const still = { src: img.src, srcset: img.srcset };
+    let playing = false;
+    const set = (on: boolean) => {
+      playing = on;
+      img.srcset = on ? '' : still.srcset;
+      img.src = on ? box.dataset.anim! : still.src;
+      btn.textContent = on ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} animation`);
+    };
+    set(false);
+    btn.hidden = false;
+    btn.addEventListener('click', () => set(!playing));
+    if (reduced) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        if (!playing) set(true);
+      },
+      { rootMargin: '100px' },
+    );
+    io.observe(box);
+  });
+</script>

@@ -37,6 +37,12 @@ export type Experience = {
   location: string;
   period: string;
   image?: string;
+  imageAlt?: string;
+  /** Which part of the image to keep when it is cropped to the frame. */
+  imagePosition?: 'top' | 'bottom';
+  /** Animated WebP in src/assets/experience, with a matching "<name>-still" image. */
+  animation?: string;
+  animationAlt?: string;
   summary: string;
   highlights: string[];
   tags: string[];
