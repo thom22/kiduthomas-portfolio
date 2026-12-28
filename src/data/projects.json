@@ -343,9 +343,14 @@
     ],
     "results": [
       "Improved structured extraction quality by ~13% through evaluation, error analysis and prompt refinement.",
-      "Powers the public Medicaid HCBS 1915(c) Waiver Atlas, covering all 50 states and used by 700+ users."
+      "Powers the public Medicaid HCBS 1915(c) Waiver Atlas, covering all 50 states and used by 700+ users.",
+      "Published in Health Services Research (2026)."
     ],
     "links": [
+      {
+        "label": "Paper (Health Services Research)",
+        "url": "https://doi.org/10.1111/1475-6773.70176"
+      },
       {
         "label": "Dataset (DOI)",
         "url": "https://doi.org/10.7281/T1ATSQQ3"
