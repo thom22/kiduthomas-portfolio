@@ -732,7 +732,8 @@
       "Log analytics",
       "Dashboard"
     ],
-    "cover": null,
+    "cover": "cloud-log-anomaly.png",
+    "coverAlt": "Diagram of the log anomaly detection pipeline: raw HDFS cloud logs become structured block traces, then event order and event count features. An enhanced DeepLog model scores each block and is compared against eight supervised and unsupervised models. Blocks above a threshold are flagged and shown on an operator dashboard.",
     "gallery": [],
     "featured": null,
     "more": false,
