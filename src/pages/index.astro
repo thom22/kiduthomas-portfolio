@@ -70,20 +70,6 @@ const jsonLd = {
     </dl>
   </section>
 
-  <!-- Featured work -->
-  <section class="container-page mt-24">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="eyebrow">Selected work</p>
-        <h2 class="h-section mt-2">Featured projects</h2>
-      </div>
-      <a href={url('/works')} class="link text-sm font-medium">See all {projects.length} projects →</a>
-    </div>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {featuredProjects.map((p) => <ProjectCard project={p} />)}
-    </div>
-  </section>
-
   <!-- Experience -->
   <section class="container-page mt-24">
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -95,6 +81,20 @@ const jsonLd = {
     </div>
     <div class="mt-8">
       <ExperienceCards items={experience} />
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section class="container-page mt-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="h-section mt-2">Featured projects</h2>
+      </div>
+      <a href={url('/works')} class="link text-sm font-medium">See all {projects.length} projects →</a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredProjects.map((p) => <ProjectCard project={p} />)}
     </div>
   </section>
 
