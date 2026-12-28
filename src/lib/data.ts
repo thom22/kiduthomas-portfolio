@@ -38,8 +38,8 @@ export type Experience = {
   period: string;
   image?: string;
   imageAlt?: string;
-  /** Which part of the image to keep when it is cropped to the frame. */
-  imagePosition?: 'top' | 'bottom';
+  /** Show the whole image at its own shape instead of cropping it to the shared frame. */
+  imageFull?: boolean;
   /** Animated WebP in src/assets/experience, with a matching "<name>-still" image. */
   animation?: string;
   animationAlt?: string;

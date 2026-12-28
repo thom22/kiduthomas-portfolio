@@ -14,7 +14,6 @@ const { job, frame, sizes } = Astro.props;
 const anim = experienceImage(job.animation);
 const img = anim ? experienceImage(`${job.animation}-still`) : experienceImage(job.image);
 const alt = (anim ? job.animationAlt : job.imageAlt) ?? job.org;
-const position = { top: 'object-top', bottom: 'object-bottom' };
 ---
 
 {
@@ -28,7 +27,8 @@ const position = { top: 'object-top', bottom: 'object-bottom' };
         format="webp"
         quality={90}
         loading="lazy"
-        class:list={[frame, 'w-full bg-white object-cover', job.imagePosition && position[job.imagePosition]]}
+        class:list={[frame, 'w-full bg-white object-cover']}
+        style={job.imageFull ? `aspect-ratio: ${img.width} / ${img.height}` : undefined}
       />
       {anim && (
         <button

@@ -73,7 +73,7 @@
     "location": "Seoul, South Korea",
     "period": "Sep 2019 – Aug 2021",
     "image": "cai-lab",
-    "imagePosition": "top",
+    "imageFull": true,
     "summary": "Led real-time driver activity recognition research for ADAS, working with RGB and thermal IR video in real vehicles.",
     "highlights": [
       "Designed a real-time driver activity recognition system (RGB + thermal IR, day and night) that improved on existing solutions by 6%.",

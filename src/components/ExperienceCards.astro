@@ -26,7 +26,7 @@ for (const job of items) {
           frame="aspect-[11/6] border-b border-line md:absolute md:inset-0 md:aspect-auto md:h-full md:border-r md:border-b-0"
           sizes="(min-width: 768px) 400px, 100vw"
         />
-        <div class:list={['grid content-center gap-6 p-5 md:min-h-[176px] md:p-6', jobs.length > 1 && 'lg:grid-cols-2 lg:gap-8']}>
+        <div class:list={['grid content-center gap-6 p-5 md:p-6', jobs[0].imageFull ? 'md:min-h-[212px]' : 'md:min-h-[176px]', jobs.length > 1 && 'lg:grid-cols-2 lg:gap-8']}>
           {jobs.map((job) => (
             <div>
               <p class="text-sm text-muted">{job.period}</p>
