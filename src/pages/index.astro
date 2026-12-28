@@ -3,7 +3,7 @@ import { url } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import Timeline from '../components/Timeline.astro';
+import ExperienceCards from '../components/ExperienceCards.astro';
 import ContactSection from '../components/ContactSection.astro';
 import portrait from '../assets/profile/main.jpg';
 import { sizesFor } from '../lib/images';
@@ -93,8 +93,8 @@ const jsonLd = {
       </div>
       <a href={url('/about#experience')} class="link text-sm font-medium">Full experience →</a>
     </div>
-    <div class="mt-8 max-w-3xl">
-      <Timeline items={experience} variant="short" />
+    <div class="mt-8">
+      <ExperienceCards items={experience} />
     </div>
   </section>
 

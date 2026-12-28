@@ -1,0 +1,76 @@
+---
+// A role's company image, or its animation (still image first, plays when scrolled to).
+import { Image } from 'astro:assets';
+import type { Experience } from '../lib/data';
+import { experienceImage, sizesFor } from '../lib/images';
+
+interface Props {
+  job: Experience;
+  /** Classes for the image frame (size, border, rounding). */
+  frame: string;
+  sizes: string;
+}
+const { job, frame, sizes } = Astro.props;
+const anim = experienceImage(job.animation);
+const img = anim ? experienceImage(`${job.animation}-still`) : experienceImage(job.image);
+const alt = (anim ? job.animationAlt : job.imageAlt) ?? job.org;
+const position = { top: 'object-top', bottom: 'object-bottom' };
+---
+
+{
+  img && (
+    <div class="relative h-full" data-anim={anim?.src}>
+      <Image
+        src={img}
+        alt={alt}
+        widths={sizesFor(img.width, [480, 800, 1200])}
+        sizes={sizes}
+        format="webp"
+        quality={90}
+        loading="lazy"
+        class:list={[frame, 'w-full bg-white object-cover', job.imagePosition && position[job.imagePosition]]}
+      />
+      {anim && (
+        <button
+          type="button"
+          hidden
+          class="absolute right-2 bottom-2 rounded bg-black/70 px-2.5 py-1 text-xs font-medium text-white hover:bg-black"
+        >
+          Play
+        </button>
+      )}
+    </div>
+  )
+}
+
+<script>
+  // Show the still first; load the animation only when it scrolls into view.
+  // It never autoplays for visitors who prefer reduced motion, and can always be paused.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-anim]').forEach((box) => {
+    const img = box.querySelector('img')!;
+    const btn = box.querySelector('button')!;
+    const still = { src: img.src, srcset: img.srcset };
+    let playing = false;
+    const set = (on: boolean) => {
+      playing = on;
+      img.srcset = on ? '' : still.srcset;
+      img.src = on ? box.dataset.anim! : still.src;
+      btn.textContent = on ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} animation`);
+    };
+    set(false);
+    btn.hidden = false;
+    btn.addEventListener('click', () => set(!playing));
+    if (reduced) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        if (!playing) set(true);
+      },
+      { rootMargin: '100px' },
+    );
+    io.observe(box);
+  });
+</script>
