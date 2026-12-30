@@ -69,7 +69,15 @@
       "title": "Efficiency Champion Award — Generative AI Idea Contest Winner",
       "org": "Hankook Tire",
       "year": "2024",
-      "detail": "For the LLM-powered predictive analytics assistant."
+      "detail": "For the LLM-powered predictive analytics assistant.",
+      "link": {
+        "url": "https://www.hankookandcompany.com/ko/media/news/article-1964.do",
+        "source": "Hankook & Company newsroom",
+        "date": "July 2024",
+        "headline": "Hankook & Company Group holds its first Generative AI Idea Contest",
+        "summary": "Employees across the group submitted 55 entries, and 16 teams received awards.",
+        "note": "in Korean"
+      }
     },
     {
       "title": "Digital Expert Credential",
@@ -174,6 +182,46 @@
         "Claude Code",
         "Cursor"
       ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Large Language Model Operations (LLMOps) Specialization",
+      "issuer": "Duke University",
+      "issued": "Dec 2025",
+      "mark": "Duke",
+      "color": "#012169",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/AVVRGS6TMSAU"
+    },
+    {
+      "title": "MLOps | Machine Learning Operations Specialization",
+      "issuer": "Duke University",
+      "issued": "Nov 2025",
+      "mark": "Duke",
+      "color": "#012169",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/LKGWDGY2L164"
+    },
+    {
+      "title": "IBM RAG and Agentic AI Professional Certificate",
+      "issuer": "IBM",
+      "issued": "Nov 2025",
+      "mark": "IBM",
+      "color": "#0F5BD7",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/JN9VCYGYIT69"
+    }
+  ],
+  "volunteering": [
+    {
+      "role": "Peer Navigator & Panelist Lead",
+      "org": "Johns Hopkins University",
+      "period": "Sep 2025 – Dec 2025",
+      "detail": "Led peer panels for newly admitted international students in data science and AI, and guided them on academic life, campus resources and settling in."
+    },
+    {
+      "role": "Data Science Ambassador",
+      "org": "Johns Hopkins Whiting School of Engineering",
+      "period": null,
+      "detail": "Represented the Data Science program at an admitted students open house, sharing program insights with prospective students."
     }
   ]
 }

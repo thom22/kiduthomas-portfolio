@@ -195,7 +195,7 @@ const accepted = publications.filter((p) => p.status === 'Accepted').length;
   <section class="container-page mt-24" aria-labelledby="awards-title">
     <p class="eyebrow">Recognition</p>
     <h2 id="awards-title" class="h-section mt-2">Awards</h2>
-    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+    <ul class="mt-8 grid items-start gap-6 md:grid-cols-2">
       {
         profile.awards.map((a) => (
           <li class="reveal rounded-lg border border-line bg-surface p-6">
@@ -204,6 +204,86 @@ const accepted = publications.filter((p) => p.status === 'Accepted').length;
             </p>
             <p class="mt-1 font-semibold">{a.title}</p>
             <p class="mt-2 text-sm text-muted">{a.detail}</p>
+            {a.link && (
+              <a
+                href={a.link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group mt-5 flex gap-4 rounded-md border border-line bg-bg p-4 transition-colors hover:border-accent"
+              >
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-accent text-white dark:text-[#121314]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 12.500h7M7 16h4" />
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-xs text-muted">{a.link.source} · {a.link.date}</span>
+                  <span class="mt-1 block text-sm font-medium group-hover:text-accent">{a.link.headline}</span>
+                  <span class="mt-1 block text-sm text-muted">{a.link.summary}</span>
+                  <span class="mt-2 block text-sm font-medium text-accent">
+                    Read the article ({a.link.note}) ↗<span class="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </span>
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Certifications -->
+  <section class="container-page mt-24" aria-labelledby="certs-title">
+    <p class="eyebrow">Continued learning</p>
+    <h2 id="certs-title" class="h-section mt-2">Certifications</h2>
+    <ul class="mt-8 grid gap-6 md:grid-cols-3">
+      {
+        profile.certifications.map((c) => (
+          <li class="reveal">
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-accent"
+            >
+              <span class="flex items-center gap-4">
+                <span
+                  class="flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-sm font-semibold text-white"
+                  style={`background:${c.color}`}
+                  aria-hidden="true"
+                >
+                  {c.mark}
+                </span>
+                <span>
+                  <span class="block text-[15px]">{c.issuer}</span>
+                  <span class="block text-sm text-muted">Issued {c.issued} · Coursera</span>
+                </span>
+              </span>
+              <span class="mt-4 block font-semibold">{c.title}</span>
+              <span class="mt-auto block pt-4 text-sm font-medium text-accent">
+                View credential ↗<span class="sr-only"> (opens in a new tab)</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Volunteering -->
+  <section class="container-page mt-24" aria-labelledby="vol-title">
+    <p class="eyebrow">Community</p>
+    <h2 id="vol-title" class="h-section mt-2">Volunteering</h2>
+    <ul class="mt-8 divide-y divide-line border-y border-line">
+      {
+        profile.volunteering.map((v) => (
+          <li class="reveal grid gap-1 py-5 md:grid-cols-[1fr_1.6fr] md:gap-10">
+            <div>
+              <p class="font-medium">{v.role}</p>
+              <p class="text-sm text-muted">{v.org}</p>
+              {v.period && <p class="text-sm text-muted">{v.period}</p>}
+            </div>
+            <p class="text-[15px] text-muted">{v.detail}</p>
           </li>
         ))
       }
