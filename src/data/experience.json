@@ -51,7 +51,7 @@
     "summary": "Built and deployed production ML and computer vision systems that R&D engineers used to predict tire performance, durability and risk.",
     "highlights": [
       "Led end-to-end development and deployment of 5+ ML/DL models for 200+ R&D users, cutting physical testing time by 15–20%.",
-      "Launched an LLM/RAG analytics assistant that cut analysis time by ~9%, winning the 2024 Generative AI Idea Contest.",
+      "Launched an LLM/RAG analytics assistant that cut analysis time by ~9% and earned the Efficiency Champion Award in the 2024 Generative AI Idea Contest.",
       "Shipped serverless AI components with AWS Lambda and Amazon Bedrock, deployed with FastAPI, Docker and CI/CD."
     ],
     "tags": [
